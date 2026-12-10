@@ -147,11 +147,56 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="col">
   <section class="card" data-pane="today" id="c-today" aria-labelledby="h-today">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 id="h-today">오늘 할 일</h2><button class="sbtn" id="open-ed">일정 편집</button></div>
-    <p class="sub" id="dayline">만점왕·펀리딩·펭톡을 다 하면 스티커가 생겨</p>
+    <p class="sub" id="dayline">만점왕·펀리딩·EBSe 단어까지 다 하면 스티커가 생겨</p>
     <div id="plan"></div>
     <div class="days" id="days" role="group" aria-label="요일 고르기"></div>
     <ol class="list" id="list"></ol>
     <div id="finishbox"></div>
+  </section>
+
+<style>
+.eng{display:grid;gap:10px;margin-top:12px}
+.englv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.englv b{font-family:Jua,sans-serif;font-weight:400;font-size:17px;border:2px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--soft)}
+.englv b.on{border-color:var(--pink);color:var(--pinkink);background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.engstep{background:var(--mintbg);border-radius:16px;padding:10px 14px}
+.engstep .hd{font-family:Jua,sans-serif;font-size:19px}
+.engstep ol{margin:2px 0 0;padding-left:22px}
+.engstep li{font-size:16px;padding:2px 0}
+.engstep li b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink);margin-left:4px}
+.engnote{font-size:15px;color:var(--soft);margin:6px 0 0}
+.engnote b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink)}
+</style>
+  <section class="card" data-pane="today" id="c-eng" aria-labelledby="h-eng">
+    <h2 id="h-eng">영어 루틴 (EBS)</h2>
+    <p class="sub" style="margin-bottom:8px">EBSe 레벨테스트 <b>Lv 4</b> · 듣기 10/15, 읽기 7/15<br>듣기는 잘하니까, 이번엔 읽기를 끌어올리자!</p>
+    <div class="englv" id="englv">
+      <b data-lv="dec">12월 · Lv 3 · 1일 1권</b>
+      <b data-lv="vac">1~2월 · Lv 4 · 2일 1권</b>
+    </div>
+    <div class="eng">
+      <div class="engstep">
+        <div class="hd">펀리딩 20분 · 1일차</div>
+        <ol>
+          <li>오디오 켜고 눈으로 짚으며 읽기<b>7분</b></li>
+          <li>오디오 끄고 혼자 소리 내어 읽기<b>8분</b></li>
+          <li>새 단어 3개 뜻 찾기<b>5분</b></li>
+        </ol>
+      </div>
+      <div class="engstep">
+        <div class="hd">펀리딩 20분 · 2일차</div>
+        <ol>
+          <li>어제 단어 복습<b>2분</b></li>
+          <li>오디오 없이 혼자 읽기<b>10분</b></li>
+          <li>기억나는 문장 1개 쓰기<b>8분</b></li>
+        </ol>
+      </div>
+      <div class="engstep">
+        <div class="hd">EBSe 필수영단어 10분</div>
+        <p class="engnote" style="margin-top:2px">단어를 보고 <b>1초</b> 안에 뜻 떠올리기 (예전 펭톡 자리)</p>
+      </div>
+    </div>
+    <p class="engnote">월~목은 이 순서로 30분! 금~일은 책상 공부 쉬는 날이야.</p>
   </section>
 
 <style>
@@ -346,21 +391,21 @@ const MOODS=[['good','좋음','😊'],['soso','보통','🙂'],['hard','힘듦',
 const WHY=[['time','시간 부족'],['hard','어려웠음'],['tired','피곤함'],['forgot','깜빡함']];
 const WHYL=Object.fromEntries(WHY);
 
-// k: m 만점왕, f 펀리딩, p 펭톡 (세 가지가 스티커 조건), r 독서, x 독해력·한국사, s 쉬기, z 고정 일정
+// k: m 만점왕, f 펀리딩, p EBSe 필수영단어 (세 가지가 스티커 조건), r 독서, x 독해력·한국사, s 쉬기, z 고정 일정
 const READ=['20:30',30,'독서 시간','r'];
 const S={
  dec:{
-  1:[['15:30',60,'만점왕 수학','m'],['16:30',15,'쉬는 시간 (춤 한 곡!)','s'],['16:45',20,'펀리딩 영어책','f'],['17:10',60,'만점왕 국어','m'],['18:10',10,'펭톡 펭수랑 대화','p'],READ],
-  2:[['13:30',180,'에어로빅 (학교)','z'],['16:30',20,'간식 먹고 쉬기','s'],['16:50',60,'만점왕 사회','m'],['17:50',20,'펀리딩 영어책','f'],['18:10',10,'펭톡 펭수랑 대화','p'],READ],
-  3:[['14:30',30,'눈높이 국어','z'],['15:00',30,'간식 먹고 쉬기','s'],['15:30',60,'만점왕 수학','m'],['16:30',20,'펀리딩 영어책','f'],['16:50',10,'펭톡 펭수랑 대화','p'],['19:00',60,'댄스 수업','z'],READ],
-  4:[['13:50',40,'논술','z'],['14:40',80,'에어로빅 (학교)','z'],['16:00',20,'간식 먹고 쉬기','s'],['16:20',60,'만점왕 과학','m'],['17:20',20,'펀리딩 영어책','f'],['17:40',10,'펭톡 펭수랑 대화','p'],READ],
+  1:[['15:30',60,'만점왕 수학','m'],['16:30',15,'쉬는 시간 (춤 한 곡!)','s'],['16:45',20,'펀리딩 Lv3 (1일 1권)','f'],['17:10',60,'만점왕 국어','m'],['18:10',10,'EBSe 필수영단어','p'],READ],
+  2:[['13:30',180,'에어로빅 (학교)','z'],['16:30',20,'간식 먹고 쉬기','s'],['16:50',60,'만점왕 사회','m'],['17:50',20,'펀리딩 Lv3 (1일 1권)','f'],['18:10',10,'EBSe 필수영단어','p'],READ],
+  3:[['14:30',30,'눈높이 국어','z'],['15:00',30,'간식 먹고 쉬기','s'],['15:30',60,'만점왕 수학','m'],['16:30',20,'펀리딩 Lv3 (1일 1권)','f'],['16:50',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z'],READ],
+  4:[['13:50',40,'논술','z'],['14:40',80,'에어로빅 (학교)','z'],['16:00',20,'간식 먹고 쉬기','s'],['16:20',60,'만점왕 과학','m'],['17:20',20,'펀리딩 Lv3 (1일 1권)','f'],['17:40',10,'EBSe 필수영단어','p'],READ],
   5:[['16:45',135,'에어로빅학원','z'],['19:00',60,'댄스 수업','z']]
  },
  vac:{
-  1:[['09:30',60,'만점왕 수학','m'],['10:30',10,'쉬는 시간','s'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 영어책','f'],['13:20',10,'펭톡 펭수랑 대화','p'],READ],
-  2:[['09:30',60,'만점왕 사회','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 영어책','f'],['11:20',10,'펭톡 펭수랑 대화','p'],['11:30',20,'초등 스토리 한국사','x'],READ],
-  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 영어책','f'],['11:20',10,'펭톡 펭수랑 대화','p'],['19:00',60,'댄스 수업','z'],READ],
-  4:[['09:30',60,'만점왕 과학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 영어책','f'],['11:20',10,'펭톡 펭수랑 대화','p'],['11:30',20,'초등 스토리 한국사','x'],READ]
+  1:[['09:30',60,'만점왕 수학','m'],['10:30',10,'쉬는 시간','s'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 Lv4 (2일 1권)','f'],['13:20',10,'EBSe 필수영단어','p'],READ],
+  2:[['09:30',60,'만점왕 사회','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x'],READ],
+  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z'],READ],
+  4:[['09:30',60,'만점왕 과학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x'],READ]
  }
 };
 const DN=['일','월','화','수','목','금','토'];
@@ -394,6 +439,25 @@ const counts=wd=>countsOn(dateOf(wd));
 const isStudy=d=>itemsOn(d).some(it=>'mfp'.includes(it[3]));
 const dayStr=d=>(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DN[d.getDay()]+')';
 
+// v2 영어 루틴(펭톡→EBSe 필수영단어, 펀리딩 레벨 표시) 1회 이전.
+// 주하가 일정 편집으로 저장해 둔 시간표나 체크 기록이 있어도 이름만 바꿔 그대로 살린다.
+const OLD_PENG='펭톡 펭수랑 대화',OLD_FR='펀리딩 영어책';
+const frName=m=>m==='vac'?'펀리딩 Lv4 (2일 1권)':'펀리딩 Lv3 (1일 1권)';
+function migrateV2(){
+  const nm=(n,m)=>n===OLD_PENG?'EBSe 필수영단어':(n===OLD_FR?frName(m):n);
+  ['dec','vac'].forEach(m=>{const c=st.custom[m]||{};Object.keys(c).forEach(w=>{
+    if(!Array.isArray(c[w]))return;
+    c[w]=c[w].map(it=>Array.isArray(it)&&it.length>=4?[it[0],it[1],nm(String(it[2]),m),it[3]]:it)})});
+  const modeOf=k=>k===tk()?st.mode:(parseK(k).getMonth()===11?'dec':'vac');
+  const keyMap=m=>k=>{const i=k.indexOf('|');if(i<0)return null;const t=k.slice(0,i),n=k.slice(i+1),nn=nm(n,m);return nn===n?null:t+'|'+nn};
+  const remap=(obj,fn)=>{if(!obj||typeof obj!=='object')return;Object.keys(obj).forEach(k=>{const n=fn(k);if(n===null||n===k)return;if(obj[n]===undefined){obj[n]=obj[k];delete obj[k]}})};
+  Object.keys(st.checks).forEach(k=>remap(st.checks[k],keyMap(modeOf(k))));
+  Object.keys(st.plans).forEach(k=>{const p=st.plans[k];if(p&&Array.isArray(p.order))p.order=p.order.map(x=>{const n=keyMap(modeOf(k))(x);return n===null?x:n})});
+  Object.keys(st.reviews).forEach(k=>{const r=st.reviews[k];if(r&&r.why)remap(r.why,keyMap(modeOf(k)))});
+  st.ver=2;
+}
+if(!(st.ver>=2)){try{migrateV2();save()}catch(e){}}
+
 // 그날 기록을 저장해 둔다 (나중에 시간표가 바뀌어도 달력에서 그대로 보이게)
 function snap(d){const k=dkey(d),its=itemsOn(d).filter(checkable);
   if(!its.length&&!st.checks[k])return;
@@ -405,7 +469,7 @@ function dayData(d){const k=dkey(d);
   if(k!==tk()&&!st.checks[k])return null;
   const its=itemsOn(d).filter(checkable),[n,t]=countsOn(d);
   return{n,t,star:coreDoneOn(d),list:its.map(it=>[it[0],it[2],isChecked(d,it)?1:0])}}
-// 연속 기록: 공부 날(만점왕·펀리딩·펭톡이 있는 날)만 센다. 금·토·일은 건너뛴다. 오늘은 아직 안 끝났으면 끊지 않는다.
+// 연속 기록: 공부 날(만점왕·펀리딩·EBSe 단어가 있는 날)만 센다. 금·토·일은 건너뛴다. 오늘은 아직 안 끝났으면 끊지 않는다.
 function streak(){let c=0;const d=now();d.setHours(12,0,0,0);
   for(let i=0;i<400;i++){if(isStudy(d)){const inf=dayData(d);if(inf&&inf.star)c++;else if(i>0)break}d.setDate(d.getDate()-1)}
   return c}
@@ -458,7 +522,7 @@ $('plan').addEventListener('input',e=>{if(e.target.id==='goal'){planOf(tk()).goa
 function renderList(){
   const n0=now(),isToday=view===n0.getDay(),nm=n0.getHours()*60+n0.getMinutes(),d=dateOf(view);
   const its=items(view);
-  $('dayline').textContent=view===5?'금요일은 공부 쉬는 날! 에어로빅이랑 댄스만 해':'만점왕·펀리딩·펭톡을 다 하면 스티커가 생겨';
+  $('dayline').textContent=view===5?'금요일은 공부 쉬는 날! 에어로빅이랑 댄스만 해':'만점왕·펀리딩·EBSe 단어까지 다 하면 스티커가 생겨';
   const p=st.plans[dkey(d)],planned=p&&p.done;
   if(!its.length){$('list').innerHTML='<li class="empty"><div class="jua">오늘은 쉬는 날!</div><div class="meta">방학 금요일은 일정이 없어</div></li>'}
   else{let no=0;
@@ -588,7 +652,8 @@ $('cal-prev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}ren
 $('cal-next').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
 
 function renderAll(){renderDays();renderPlan();renderList();renderNext();renderStickers();renderReview();renderCal();
-  $('m-dec').setAttribute('aria-pressed',st.mode==='dec');$('m-vac').setAttribute('aria-pressed',st.mode==='vac');}
+  $('m-dec').setAttribute('aria-pressed',st.mode==='dec');$('m-vac').setAttribute('aria-pressed',st.mode==='vac');
+  $('englv').querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b.dataset.lv===st.mode));}
 
 function tickClock(){
   const n=now(),h=n.getHours();
@@ -647,7 +712,7 @@ $('rw').value=st.reward||'';
 $('rw').addEventListener('input',e=>{st.reward=e.target.value;save()});
 
 // 일정 편집: 주하가 비밀번호 없이 고칠 수 있다. 바꾼 내용은 st.edits[오늘]에 쌓인다.
-const KINDS=[['m','만점왕 (스티커)'],['f','펀리딩 (스티커)'],['p','펭톡 (스티커)'],['x','다른 공부'],['r','독서'],['z','고정 일정'],['s','쉬는 시간']];
+const KINDS=[['m','만점왕 (스티커)'],['f','펀리딩 (스티커)'],['p','EBSe 단어 (스티커)'],['x','다른 공부'],['r','독서'],['z','고정 일정'],['s','쉬는 시간']];
 let edDay=1,draft={};
 const cp=a=>JSON.parse(JSON.stringify(a));
 function openEd(){draft={};[1,2,3,4,5].forEach(w=>draft[w]=cp(items(w)));edDay=view;$('edmode').textContent=st.mode==='dec'?'12월':'겨울방학';
