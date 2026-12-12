@@ -147,6 +147,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <div class="grid">
   <div class="col">
+<style>
+.note{background:color-mix(in srgb,var(--sun) 16%,var(--paper));border:2px dashed color-mix(in srgb,var(--pink) 45%,transparent)}
+.note .nh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note .new{font-family:Jua,sans-serif;font-size:15px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 10px}
+.note .big{font-family:Jua,sans-serif;font-size:clamp(22px,5vw,27px);line-height:1.35;margin:10px 0 4px;white-space:pre-wrap}
+.note .meta{font-size:15px;color:var(--soft)}
+.note details{margin-top:10px}
+.note summary{cursor:pointer;color:var(--soft);font-size:16px;min-height:32px}
+.note ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.note li{background:var(--paper);border-radius:14px;padding:8px 12px}
+.note li .tx{white-space:pre-wrap}
+.note li .rw{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.note li .x{border:0;background:transparent;color:var(--soft);font-size:14px;min-height:36px;padding:0 6px;text-decoration:underline}
+.note textarea.inp{resize:vertical;min-height:84px;line-height:1.45}
+.note .roles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.note .roles button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;min-height:44px}
+.note .roles button[aria-pressed=true]{border-color:var(--pink);background:var(--pink);color:#fff}
+.note .cnt{font-size:14px;color:var(--soft);text-align:right;margin-top:2px}
+</style>
+  <section class="card note" data-pane="today" id="c-note" aria-labelledby="h-note" hidden>
+    <div id="notebody"></div>
+  </section>
   <section class="card" data-pane="today" id="c-today" aria-labelledby="h-today">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 id="h-today">오늘 할 일</h2><button class="sbtn" id="open-ed">일정 편집</button></div>
     <p class="sub" id="dayline">만점왕·펀리딩·EBSe 단어까지 다 하면 스티커가 생겨</p>
@@ -430,9 +452,9 @@ const S={
 const DN=['일','월','화','수','목','금','토'];
 const KEY='juha-planner-v1';
 // 기존 필드(mode, checks, reward, custom, pin)는 그대로 두고 plans·reviews·edits·days를 더한다
-let st={mode:'dec',checks:{},reward:'',custom:{dec:{},vac:{}},pin:'0000',plans:{},reviews:{},edits:{},days:{}};
+let st={mode:'dec',checks:{},reward:'',custom:{dec:{},vac:{}},pin:'0000',plans:{},reviews:{},edits:{},days:{},notes:{}};
 const DEF=JSON.stringify(st);
-function norm(o){for(const f of ['checks','plans','reviews','edits','days','custom'])if(!o[f]||typeof o[f]!=='object'||Array.isArray(o[f]))o[f]={};
+function norm(o){for(const f of ['checks','plans','reviews','edits','days','custom','notes'])if(!o[f]||typeof o[f]!=='object'||Array.isArray(o[f]))o[f]={};
   if(!o.custom.dec||typeof o.custom.dec!=='object')o.custom.dec={};if(!o.custom.vac||typeof o.custom.vac!=='object')o.custom.vac={};
   if(o.mode!=='vac')o.mode='dec';return o}
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')st=Object.assign(st,s)}catch(e){}
@@ -673,7 +695,7 @@ $('calg').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 $('cal-prev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}renderCal()});
 $('cal-next').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
 
-function renderAll(){renderDays();renderPlan();renderList();renderNext();renderStickers();renderReview();renderCal();
+function renderAll(){renderDays();renderPlan();renderList();renderNext();renderStickers();renderReview();renderCal();renderNotes();
   $('m-dec').setAttribute('aria-pressed',st.mode==='dec');$('m-vac').setAttribute('aria-pressed',st.mode==='vac');
   $('englv').querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b.dataset.lv===st.mode));}
 
@@ -816,7 +838,7 @@ function mergeMap(b,l,r,deep){b=b||{};l=l||{};r=r||{};const o={};
 // base: 마지막으로 서버와 맞춘 상태. 이 폰에서 바뀐 것만 이 폰 것을 쓰고 나머지는 서버 것을 쓴다.
 function merge3(base,loc,rem){base=base||{};const o={};
   new Set([...Object.keys(loc),...Object.keys(rem)]).forEach(k=>{
-    if(['checks','plans','reviews','edits','days'].includes(k))o[k]=mergeMap(base[k],loc[k],rem[k],k==='checks');
+    if(['checks','plans','reviews','edits','days','notes'].includes(k))o[k]=mergeMap(base[k],loc[k],rem[k],k==='checks');
     else if(k==='custom'){const b=base.custom||{},l=loc.custom||{},r=rem.custom||{};o.custom={dec:mergeMap(b.dec,l.dec,r.dec),vac:mergeMap(b.vac,l.vac,r.vac)}}
     else{const v=same(loc[k],base[k])?rem[k]:loc[k];if(v!==undefined)o[k]=v}});
   return norm(o)}
@@ -855,6 +877,52 @@ async function famSync(push){
   famBusy=false;famUI();
   if(famAgain){famAgain=false;famSync(true)}
 }
+
+// ===== 엄마·아빠가 주하에게 남기는 말 =====
+// st.notes = {id:{t:글, by:'엄마'|'아빠'|'엄마·아빠', at:시각, read:주하가 읽음}}. 가족 코드로 같이 저장된다.
+// 엄마·아빠 폰(가족 연결)에서 쓰고, 주하 폰의 오늘 탭 맨 위에 보인다.
+const NOTE_MAX=100,NOTE_KEEP=30,NBK='juha-planner-noteby';
+let noteDraft='',noteBy='엄마',noteRole=null;try{noteBy=localStorage.getItem(NBK)||'엄마'}catch(e){}
+const noteList=()=>Object.entries(st.notes||{}).filter(([,n])=>n&&typeof n.t==='string'&&n.t.trim()).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+function noteTime(at){if(!at)return '';const d=new Date(at),h=d.getHours(),hm=(h<12?'오전 ':'오후 ')+(h%12||12)+':'+pad(d.getMinutes());
+  return (dkey(d)===tk()?'오늘':(d.getMonth()+1)+'월 '+d.getDate()+'일')+' '+hm}
+const isParent=()=>!!fam.code&&fam.role==='parent';
+function renderNotes(){
+  const card=$('c-note'),box=$('notebody'),list=noteList();
+  if(isParent()){
+    card.hidden=false;
+    box.innerHTML=`<div class="nh"><h2 id="h-note">💌 주하에게 한마디</h2></div>
+      <p class="sub" style="margin:2px 0 0">여기 적은 말은 주하 폰 오늘 화면 맨 위에 떠요.</p>
+      <div class="roles" role="group" aria-label="누가 쓰는 말">${['엄마','아빠','엄마·아빠'].map(v=>`<button data-by="${v}" aria-pressed="${noteBy===v}">${v}</button>`).join('')}</div>
+      <textarea class="inp" id="notein" maxlength="${NOTE_MAX}" rows="3" placeholder="예: 오늘 수학 끝까지 해낸 거 정말 멋졌어!" aria-label="주하에게 남길 말">${esc(noteDraft)}</textarea>
+      <div class="cnt" id="notecnt">${noteDraft.length}/${NOTE_MAX}</div>
+      <button class="btn main wide" id="notesend">주하에게 보내기</button>
+      <div class="copyok" id="noteok" aria-live="polite"></div>
+      ${list.length?`<details><summary>보낸 말 ${list.length}개</summary><ul>${list.slice(0,10).map(([id,n])=>`<li><div class="tx">${esc(n.t)}</div><div class="rw"><span>${esc(n.by||'')} · ${noteTime(n.at)} · ${n.read?'주하가 읽었어요 ♥':'아직 안 읽었어요'}</span><button class="x" data-ndel="${esc(id)}">지우기</button></div></li>`).join('')}</ul></details>`:''}`;
+    return}
+  if(!list.length){card.hidden=true;box.innerHTML='';return}
+  card.hidden=false;
+  const [,top]=list[0],unread=list.some(([,n])=>!n.read),rest=list.slice(1,10);
+  box.innerHTML=`<div class="nh"><h2 id="h-note">💌 ${esc(top.by||'엄마·아빠')}가 남긴 말</h2>${unread?'<span class="new">새 말</span>':''}</div>
+    <div class="big">${esc(top.t)}</div>
+    <div class="meta">${noteTime(top.at)}</div>
+    ${unread?'<button class="btn main wide" id="noteread">잘 읽었어 ♥</button>':''}
+    ${rest.length?`<details><summary>지난 말 ${rest.length}개 보기</summary><ul>${rest.map(([,n])=>`<li><div class="tx">${esc(n.t)}</div><div class="rw"><span>${esc(n.by||'')} · ${noteTime(n.at)}</span></div></li>`).join('')}</ul></details>`:''}`;
+}
+$('c-note').addEventListener('click',e=>{
+  const b=e.target.closest('[data-by]');if(b){noteBy=b.dataset.by;try{localStorage.setItem(NBK,noteBy)}catch(x){}
+    $('c-note').querySelectorAll('[data-by]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  const del=e.target.closest('[data-ndel]');if(del){if(!confirm('이 말을 지울까? 주하 화면에서도 사라져.'))return;delete st.notes[del.dataset.ndel];save();renderNotes();return}
+  const id=(e.target.closest('button')||{}).id;
+  if(id==='notesend'){const t=$('notein').value.trim().slice(0,NOTE_MAX);
+    if(!t){$('noteok').textContent='보낼 말을 먼저 적어 주세요';$('notein').focus();return}
+    const nid='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    st.notes[nid]={t,by:noteBy,at:Date.now(),read:false};
+    noteList().slice(NOTE_KEEP).forEach(([k])=>delete st.notes[k]);
+    noteDraft='';save();renderNotes();$('noteok').textContent='보냈어요! 주하 폰이 인터넷에 연결되면 오늘 화면에 떠요.'}
+  else if(id==='noteread'){Object.values(st.notes).forEach(n=>{if(n&&!n.read)n.read=true});save();renderNotes()}
+});
+$('c-note').addEventListener('input',e=>{if(e.target.id==='notein'){noteDraft=e.target.value;$('notecnt').textContent=noteDraft.length+'/'+NOTE_MAX}});
 cloudSave=()=>{if(!fam.code)return;clearTimeout(famTimer);famTimer=setTimeout(()=>famSync(true),1200);famUI()};
 function newCode(){const A='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return 'juha-'+Array.from(b,x=>A[x%A.length]).join('')}
 const cleanCode=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,'');
@@ -862,6 +930,7 @@ let famRole='juha',famDraft='';
 function famLink(){return location.origin+location.pathname+'#fam='+encodeURIComponent(fam.code)}
 function famUI(){
   const body=$('fambody'),stl=$('famst'),bar=$('fambar'),foot=$('footsave');
+  if(isParent()!==noteRole){noteRole=isParent();renderNotes()}
   if(!fam.code){
     body.innerHTML=`<p class="sub" style="margin:4px 0 0">가족 코드로 연결하면 주하 폰에서 체크하고 고친 내용을 엄마·아빠 폰에서도 똑같이 볼 수 있어.</p>
       <div class="roles" role="group" aria-label="이 폰은 누구 폰"><button data-role="juha" aria-pressed="${famRole==='juha'}">주하 폰</button><button data-role="parent" aria-pressed="${famRole==='parent'}">엄마·아빠 폰</button></div>
