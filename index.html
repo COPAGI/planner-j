@@ -195,29 +195,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <h2 id="h-eng">영어 루틴 (EBS)</h2>
     <p class="sub" style="margin-bottom:8px">EBSe 레벨테스트 <b>Lv 4</b> · 듣기 10/15, 읽기 7/15<br>듣기는 잘하니까, 이번엔 읽기를 끌어올리자!</p>
     <div class="englv" id="englv">
-      <b data-lv="dec">12월 · Lv 3 · 1일 1권</b>
-      <b data-lv="vac">1~2월 · Lv 4 · 2일 1권</b>
+      <b data-lv="dec">12월 · Lv 3</b>
+      <b data-lv="vac">1~2월 · Lv 4</b>
     </div>
     <div class="eng">
       <div class="engstep">
-        <div class="hd">펀리딩 20분 · 1일차</div>
+        <div class="hd">월·수 · 펀리딩 새 책 20분</div>
         <ol>
-          <li>오디오 켜고 눈으로 짚으며 읽기<b>7분</b></li>
-          <li>오디오 끄고 혼자 소리 내어 읽기<b>8분</b></li>
-          <li>새 단어 3개 뜻 찾기<b>5분</b></li>
+          <li>음원 들으며 눈으로 짚으며 읽기</li>
+          <li>혼자 소리 내어 읽기</li>
+          <li>러닝룸에서 복습하기</li>
         </ol>
       </div>
       <div class="engstep">
-        <div class="hd">펀리딩 20분 · 2일차</div>
+        <div class="hd">화·목 · 같은 책 다시 20분</div>
         <ol>
-          <li>어제 단어 복습<b>2분</b></li>
-          <li>오디오 없이 혼자 읽기<b>10분</b></li>
-          <li>기억나는 문장 1개 쓰기<b>8분</b></li>
+          <li>음원 따라 읽고 녹음하기</li>
+          <li>영어로 한 문장 요약하기</li>
+          <li>목요일은 끝 5분 AI 펭톡으로 이번 주 표현 말해 보기<b>5분</b></li>
         </ol>
       </div>
       <div class="engstep">
         <div class="hd">EBSe 필수영단어 10분</div>
-        <p class="engnote" style="margin-top:2px">단어를 보고 <b>1초</b> 안에 뜻 떠올리기 (예전 펭톡 자리)</p>
+        <p class="engnote" style="margin-top:2px">단어를 보고 <b>1초</b> 안에 뜻 떠올리기</p>
       </div>
     </div>
     <p class="engnote">월~목은 이 순서로 30분! 금~일은 책상 공부 쉬는 날이야.</p>
@@ -435,17 +435,17 @@ const WHYL=Object.fromEntries(WHY);
 // k: m 만점왕, f 펀리딩, p EBSe 필수영단어 (세 가지가 스티커 조건), r 독서, x 독해력·한국사, s 쉬기, z 고정 일정
 const S={
  dec:{
-  1:[['15:30',60,'만점왕 수학','m'],['16:45',20,'펀리딩 Lv3 (1일 1권)','f'],['17:10',60,'만점왕 국어','m'],['18:10',10,'EBSe 필수영단어','p']],
-  2:[['13:30',180,'에어로빅 (학교)','z'],['16:50',60,'만점왕 사회','m'],['17:50',20,'펀리딩 Lv3 (1일 1권)','f'],['18:10',10,'EBSe 필수영단어','p']],
-  3:[['14:30',30,'눈높이 국어','z'],['15:30',60,'만점왕 수학','m'],['16:30',20,'펀리딩 Lv3 (1일 1권)','f'],['16:50',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
-  4:[['13:50',40,'논술','z'],['14:40',80,'에어로빅 (학교)','z'],['16:20',60,'만점왕 과학','m'],['17:20',20,'펀리딩 Lv3 (1일 1권)','f'],['17:40',10,'EBSe 필수영단어','p']],
+  1:[['15:30',60,'만점왕 수학','m'],['16:45',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['17:10',60,'만점왕 국어','m'],['18:10',10,'EBSe 필수영단어','p']],
+  2:[['13:30',180,'에어로빅 (학교)','z'],['16:50',60,'만점왕 사회','m'],['17:50',20,'펀리딩 따라 읽기·녹음','f'],['18:10',10,'EBSe 필수영단어','p']],
+  3:[['14:30',30,'눈높이 국어','z'],['15:30',60,'만점왕 수학','m'],['16:30',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['16:50',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
+  4:[['13:50',40,'논술','z'],['14:40',80,'에어로빅 (학교)','z'],['16:20',60,'만점왕 과학','m'],['17:20',15,'펀리딩 따라 읽기·녹음','f'],['17:35',5,'AI 펭톡 말하기','x'],['17:40',10,'EBSe 필수영단어','p']],
   5:[['16:45',135,'에어로빅학원','z'],['19:00',60,'댄스 수업','z']]
  },
  vac:{
-  1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 Lv4 (2일 1권)','f'],['13:20',10,'EBSe 필수영단어','p']],
-  2:[['09:30',60,'만점왕 사회','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']],
-  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
-  4:[['09:30',60,'만점왕 과학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 Lv4 (2일 1권)','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']]
+  1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['13:20',10,'EBSe 필수영단어','p']],
+  2:[['09:30',60,'만점왕 사회','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 따라 읽기·녹음','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']],
+  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
+  4:[['09:30',60,'만점왕 과학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',15,'펀리딩 따라 읽기·녹음','f'],['11:15',5,'AI 펭톡 말하기','x'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']]
  }
 };
 const DN=['일','월','화','수','목','금','토'];
@@ -500,6 +500,20 @@ function migrateV2(){
   st.ver=2;
 }
 if(!(st.ver>=2)){try{migrateV2();save()}catch(e){}}
+// v3 영어 루틴(월·수 새 책, 화·목 따라 읽기·녹음) 이름 바꾸기. 같은 시간의 체크·계획 순서는 새 이름으로 옮긴다.
+// 옛 버전 폰에서 옛 이름이 다시 들어와도 고치도록 열 때마다·받을 때마다 돌린다 (옛 이름이 없으면 아무것도 안 함).
+const FR_OLD=['펀리딩 Lv3 (1일 1권)','펀리딩 Lv4 (2일 1권)'];
+const frNew=w=>w===1||w===3?'펀리딩 새 책 (듣고 읽기·러닝룸)':(w===2||w===4?'펀리딩 따라 읽기·녹음':null);
+function migrateV3(o){let ch=false;
+  const wdOf=k=>parseK(k).getDay();
+  const mv=(obj,w)=>{if(!obj||typeof obj!=='object')return;const nn=frNew(w);if(!nn)return;Object.keys(obj).forEach(k=>{const i=k.indexOf('|');if(i<0)return;const n=k.slice(i+1);if(!FR_OLD.includes(n))return;const nk=k.slice(0,i)+'|'+nn;if(obj[nk]===undefined)obj[nk]=obj[k];delete obj[k];ch=true})};
+  Object.keys(o.checks||{}).forEach(k=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&!(o.days&&o.days[k]&&k<tk()))mv(o.checks[k],wdOf(k))});
+  Object.keys(o.plans||{}).forEach(k=>{const p=o.plans[k];if(!/^\d{4}-\d\d-\d\d$/.test(k)||!p||!Array.isArray(p.order))return;const nn=frNew(wdOf(k));if(!nn)return;
+    p.order=p.order.map(x=>{const i=String(x).indexOf('|');if(i<0||!FR_OLD.includes(String(x).slice(i+1)))return x;ch=true;return String(x).slice(0,i)+'|'+nn})});
+  ['dec','vac'].forEach(m=>{const c=(o.custom||{})[m]||{};Object.keys(c).forEach(w=>{if(!Array.isArray(c[w]))return;const nn=frNew(+w);if(!nn)return;
+    c[w]=c[w].map(it=>{if(Array.isArray(it)&&FR_OLD.includes(String(it[2]))){ch=true;return [it[0],it[1],nn,it[3]]}return it})})});
+  return ch}
+try{if(migrateV3(st))save()}catch(e){}
 
 // 그날 기록을 저장해 둔다 (나중에 시간표가 바뀌어도 달력에서 그대로 보이게)
 function snap(d){const k=dkey(d),its=itemsOn(d).filter(checkable);
@@ -844,7 +858,7 @@ function merge3(base,loc,rem){base=base||{};const o={};
 let famBusy=false,famAgain=false,famTimer=0,famErr='',famAt=0;
 const famDirty=()=>!!fam.code&&!same(st,fam.base);
 let famRender=false;
-function adopt(next){if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+function adopt(next){try{migrateV3(next)}catch(e){}if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   if(st.checks[tk()])snap(now());if(typing())famRender=true;else renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(famRender&&!typing()){famRender=false;renderAll()}},50));
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!a.closest('#c-fam')||$('ov').classList.contains('show')};
