@@ -189,6 +189,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .engstep li{font-size:16px;padding:2px 0}
 .engstep li b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink);margin-left:4px}
 .engnote{font-size:15px;color:var(--soft);margin:6px 0 0}
+.engweek{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.engweek li{font-size:16px}
+.engweek b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink);display:inline-block;width:26px}
+.how{border:2px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:0 10px;font-size:14px;margin-left:6px;color:var(--pinkink)}
 .engnote b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink)}
 </style>
   <section class="card" data-pane="today" id="c-eng" aria-labelledby="h-eng">
@@ -200,25 +204,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </div>
     <div class="eng">
       <div class="engstep">
-        <div class="hd">월·수 · 펀리딩 새 책 20분</div>
-        <ol>
-          <li>음원 들으며 눈으로 짚으며 읽기</li>
-          <li>혼자 소리 내어 읽기</li>
-          <li>러닝룸에서 복습하기</li>
-        </ol>
-      </div>
-      <div class="engstep">
-        <div class="hd">화·목 · 같은 책 다시 20분</div>
-        <ol>
-          <li>음원 따라 읽고 녹음하기</li>
-          <li>영어로 한 문장 요약하기</li>
-          <li>목요일은 끝 5분 AI 펭톡으로 이번 주 표현 말해 보기<b>5분</b></li>
-        </ol>
+        <div class="hd">펀리딩 20분</div>
+        <ul class="engweek">
+          <li><b>월</b>Lv.3 새 책</li>
+          <li><b>화</b>Lv.3 다시 읽기</li>
+          <li><b>수</b>Lv.4 새 책</li>
+          <li><b>목</b>Lv.4 다시 읽기 + AI 펭톡 5분</li>
+        </ul>
       </div>
       <div class="engstep">
         <div class="hd">EBSe 필수영단어 10분</div>
         <p class="engnote" style="margin-top:2px">단어를 보고 <b>1초</b> 안에 뜻 떠올리기</p>
       </div>
+      <button class="btn wide howopen" data-how="lv">📂 영어 학습 방법 방 열기</button>
     </div>
     <p class="engnote">월~목은 이 순서로 30분! 금~일은 책상 공부 쉬는 날이야.</p>
   </section>
@@ -393,6 +391,55 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .parent h3{margin:0;font-size:19px}
 @media(max-width:600px){.box{padding:16px}.erow{grid-template-columns:minmax(0,1fr) 74px 46px;}.erow .n{grid-column:1/-1;order:-1}.erow .k{grid-column:1/3}.ehead{display:none}.ebar .btn{flex:1}}
 </style>
+<style>
+.room h3{margin:0;font-size:19px;font-family:Jua,sans-serif;font-weight:400}
+.room details{background:var(--mintbg);border-radius:16px;padding:10px 14px;margin-top:10px}
+.room summary{cursor:pointer;font-family:Jua,sans-serif;font-size:19px;min-height:32px;list-style-position:outside}
+.room ol,.room ul{margin:6px 0 0;padding-left:22px}
+.room li{font-size:16px;padding:3px 0}
+.room li b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink)}
+.room .tip{font-size:15px;color:var(--soft);margin:6px 0 0}
+</style>
+<div class="ov" id="ovh" role="dialog" aria-modal="true" aria-labelledby="h-how">
+  <div class="box room">
+    <h2 id="h-how">📂 영어 학습 방법</h2>
+    <p class="sub">펀리딩 책 한 권을 이틀에 끝내. 일주일에 두 권! 궁금한 칸을 눌러 봐.</p>
+    <details id="how-lv"><summary>어떤 레벨 책을 읽을까?</summary>
+      <ul>
+        <li><b>월·화</b> Lv.3 책. 익숙한 수준이니까 따라 읽기·녹음이랑 워크북까지 꼼꼼히 해.</li>
+        <li><b>수·목</b> Lv.4 책. 조금 어려우니까 듣고 읽기를 더 길게 하고, 워크북은 단어 부분만 해.</li>
+        <li><b>올라가기</b> Lv.4 책을 오디오 없이 소리 내 읽어도 막히는 문장이 한 쪽에 한두 개뿐이면, 월·화도 Lv.4로 바꿔. 2~3주마다 확인해 보자.</li>
+      </ul>
+    </details>
+    <details id="how-new"><summary>새 책 읽는 날 (월·수, 20분)</summary>
+      <ol>
+        <li><b>예측 1분</b> 표지와 한글 설명을 보고 무슨 이야기일지 말해 보기</li>
+        <li><b>듣고 읽기 5분</b> 오디오를 켜고 눈으로 따라가며 모르는 단어에 표시하기</li>
+        <li><b>혼자 소리 내 읽기 5분</b> 막히는 문장만 다시 듣기</li>
+        <li><b>단어장 4분</b> 표시한 단어 중 5개만 공책에 적기. 뜻 말고 책 속 문장을 통째로 적어</li>
+        <li><b>러닝룸 5분</b> 빈칸 채우기, 그림 고르기로 단어·표현 복습하기</li>
+      </ol>
+      <p class="tip">수요일 Lv.4 책은 듣고 읽기에 시간을 더 써도 돼.</p>
+    </details>
+    <details id="how-again"><summary>같은 책 다시 읽는 날 (화·목, 20분)</summary>
+      <ol>
+        <li><b>단어 확인 2분</b> 어제 적은 문장에서 단어를 가리고 말해 보기</li>
+        <li><b>따라 읽기·녹음 7분</b> 오디오에 맞춰 한 쪽 따라 읽고 녹음하기</li>
+        <li><b>워크북 8분</b> 출력한 워크북 한 장 풀기 (목요일 Lv.4 책은 단어 부분만)</li>
+        <li><b>한 문장 요약 3분</b> "This book is about…"으로 말해 보기</li>
+      </ol>
+      <p class="tip">목요일은 끝에 <b>AI 펭톡 5분</b>! 이번 주 책에서 배운 표현을 말해 봐.</p>
+    </details>
+    <details id="how-note"><summary>꼭 알아둘 것</summary>
+      <ul>
+        <li>EBS에 내 아이디로 로그인하고 해야 기록이 남아.</li>
+        <li>워크북은 펀리딩 메뉴에 있어. 워크북이 없는 책도 있으니까, 그럴 땐 엄마·아빠랑 정하자.</li>
+        <li>EBSe 필수영단어 10분은 펀리딩 다음에 매일 해.</li>
+      </ul>
+    </details>
+    <div class="ebar"><button class="btn main" id="how-x">닫기</button></div>
+  </div>
+</div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="h-ed">
   <div class="box">
     <h2 id="h-ed">일정 편집</h2>
@@ -593,7 +640,7 @@ function renderList(){
     else if(ck&&isToday&&nm>=e)tag+='<span class="tag late">아직 안 했어</span>';
     const cls=['row',it[3]==='z'?'fix':'',it[3]==='s'?'rest':'',done?'isdone':'',cur?'cur':''].join(' ');
     const acts=ck?`<div class="acts"><button class="go" data-go="${i}" aria-label="${esc(it[2])} 스톱워치 시작">${PLAY}</button><button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
-    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}</div></div>${acts}</li>`;
+    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}</div></div>${acts}</li>`;
   }).join('')}
   const r=st.reviews[tk()];
   $('finishbox').innerHTML=isToday&&its.some(checkable)?`<button class="btn wide finish" id="finish">${r&&r.open?'돌아보기 보러 가기':'오늘 마무리'}</button>`:'';
@@ -797,6 +844,14 @@ function diffDay(w,old,nw){const lines=[],moves=[],pre=w===now().getDay()?'':'('
     if(ch.length)lines.push(pre+o[2]+' '+ch.join(', '))});
   nw.forEach((x,i)=>{if(!used.has(i))lines.push(pre+x[2]+' '+x[0]+' 추가')});
   return{lines,moves}}
+// 영어 학습 방법 방: 카드 버튼이나 펀리딩 칸의 '방법'을 누르면 열린다
+let howBack=null;
+function openHow(sec,from){howBack=from||null;const ov=$('ovh');ov.querySelectorAll('details').forEach(x=>x.open=false);const t=$('how-'+sec)||$('how-lv');t.open=true;ov.classList.add('show');setTimeout(()=>{t.querySelector('summary').focus();if(t.scrollIntoView)t.scrollIntoView({block:"nearest"})},30)}
+function closeHow(){$('ovh').classList.remove('show');if(howBack&&document.body.contains(howBack))howBack.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b){e.preventDefault();e.stopPropagation();openHow(b.dataset.how,b)}},true);
+$('how-x').addEventListener('click',closeHow);
+$('ovh').addEventListener('keydown',e=>{if(e.key==='Escape')closeHow()});
+$('ovh').addEventListener('click',e=>{if(e.target.id==='ovh')closeHow()});
 $('open-ed').addEventListener('click',openEd);
 $('ed-x').addEventListener('click',closeEd);
 $('ov').addEventListener('keydown',e=>{if(e.key==='Escape')closeEd()});
