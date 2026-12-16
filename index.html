@@ -490,9 +490,9 @@ const S={
  },
  vac:{
   1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['13:20',10,'EBSe 필수영단어','p']],
-  2:[['09:30',60,'만점왕 사회','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 따라 읽기·녹음','f'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']],
+  2:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 사회','m'],['15:10',15,'4주 완성 독해력','x'],['15:30',20,'펀리딩 따라 읽기·녹음','f'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']],
   3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
-  4:[['09:30',60,'만점왕 과학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',15,'펀리딩 따라 읽기·녹음','f'],['11:15',5,'AI 펭톡 말하기','x'],['11:20',10,'EBSe 필수영단어','p'],['11:30',20,'초등 스토리 한국사','x']]
+  4:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 과학','m'],['15:10',15,'4주 완성 독해력','x'],['15:30',15,'펀리딩 따라 읽기·녹음','f'],['15:45',5,'AI 펭톡 말하기','x'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']]
  }
 };
 const DN=['일','월','화','수','목','금','토'];
@@ -518,7 +518,10 @@ const monday=d=>{const m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);c
 const dateOf=wd=>{const m=monday(now());m.setDate(m.getDate()+wd-1);return m};
 const tk=()=>dkey(now());
 const items=wd=>{const c=(st.custom[st.mode]||{})[wd];return c||S[st.mode][wd]||[]};
-const itemsOn=d=>items(d.getDay());
+// 그날만 다른 일정 (학교 안내문 기준). drop: 그날 빼는 일정 이름, add: 그날 더하는 일정 (체크 안 하는 고정 일정만)
+const DAYX={'2027-01-05':{drop:['에어로빅힙합부 훈련 (신월초 5층 놀이교실)'],add:[['11:00',90,'에어로빅힙합부 단체 점심 (특식, 훈련 없음)','z']]}};
+const itemsOn=d=>{const b=items(d.getDay()),x=DAYX[dkey(d)];if(!x)return b;
+  return b.filter(it=>!(x.drop||[]).includes(it[2])).concat(x.add||[]).sort((a,c)=>mins(a[0])-mins(c[0]))};
 const checkable=it=>'mfprx'.includes(it[3]);
 const ik=it=>it[0]+'|'+it[2];
 const isChecked=(d,it)=>!!(st.checks[dkey(d)]||{})[ik(it)];
@@ -625,7 +628,7 @@ $('plan').addEventListener('input',e=>{if(e.target.id==='goal'){planOf(tk()).goa
 
 function renderList(){
   const n0=now(),isToday=view===n0.getDay(),nm=n0.getHours()*60+n0.getMinutes(),d=dateOf(view);
-  const its=items(view);
+  const its=itemsOn(d);
   $('dayline').textContent=view===5?'금요일은 공부 쉬는 날! 에어로빅이랑 댄스만 해':'만점왕·펀리딩·EBSe 단어까지 다 하면 스티커가 생겨';
   const p=st.plans[dkey(d)],planned=p&&p.done;
   if(!its.length){$('list').innerHTML='<li class="empty"><div class="jua">오늘은 쉬는 날!</div><div class="meta">방학 금요일은 일정이 없어</div></li>'}
@@ -800,10 +803,10 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]'),g=e.target.closest('[data-go]');
   const d=dateOf(view),k=dkey(d);
-  if(c){const it=items(view)[+c.dataset.ck],i=ik(it);st.checks[k]=st.checks[k]||{};if(st.checks[k][i])delete st.checks[k][i];else st.checks[k][i]=true;
+  if(c){const it=itemsOn(d)[+c.dataset.ck],i=ik(it);st.checks[k]=st.checks[k]||{};if(st.checks[k][i])delete st.checks[k][i];else st.checks[k][i]=true;
     snap(d);save();renderList();renderNext();renderStickers();renderReview();renderCal();
     const nb=$('list').querySelector(`[data-ck="${c.dataset.ck}"]`);if(nb)nb.focus()}
-  if(g)startFor(items(view)[+g.dataset.go]);
+  if(g)startFor(itemsOn(d)[+g.dataset.go]);
 });
 $('next').addEventListener('click',e=>{
   const g=e.target.closest('[data-ngo]');if(g){startFor(itemsOn(now())[+g.dataset.ngo]);return}
