@@ -363,7 +363,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     </section>
   </div>
 </div>
-<p class="sub foot" style="margin-top:18px;text-align:center"><span id="footsave">체크한 내용과 바꾼 일정은 이 기기에만 저장돼.</span></p>
+<p class="sub foot" style="margin-top:18px;text-align:center"><span id="footsave">체크한 내용과 바꾼 일정은 이 기기에 저장되고, 기록 탭에서 가족 코드로 연결하면 엄마·아빠 폰과 같이 볼 수 있어.</span></p>
 </div>
 
 <nav class="tabs" id="tabs" aria-label="화면 고르기">
@@ -1008,7 +1008,7 @@ function famUI(){
       <div class="row"><input class="inp" id="famin" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="가족 코드 (예: juha-xxxxxxxxxx)" value="${esc(famDraft)}" aria-label="가족 코드"><button class="btn main" id="famjoin">연결하기</button></div>
       <button class="btn wide" id="famnew">새 가족 코드 만들기 (처음 한 번, 주하 폰에서)</button>`;
     stl.className=famErr?'st warn':'st';stl.textContent=!sb?'지금은 연결 도구를 못 불러왔어. 인터넷이 될 때 다시 열어 줘.':famErr==='notfound'?'그 가족 코드를 못 찾았어. 주하 폰의 기록 탭에 있는 코드를 다시 확인해 줘.':famErr?'연결하지 못했어. 인터넷을 확인하고 다시 눌러 줘.':'';
-    bar.classList.remove('on');foot.textContent='체크한 내용과 바꾼 일정은 이 기기에만 저장돼.';return}
+    bar.classList.remove('on');foot.textContent='체크한 내용과 바꾼 일정은 이 기기에 저장되고, 기록 탭에서 가족 코드로 연결하면 엄마·아빠 폰과 같이 볼 수 있어.';return}
   const who=fam.role==='parent'?'엄마·아빠 폰':'주하 폰';
   if(!body.querySelector('#famlink'))body.innerHTML=`<p class="sub" style="margin:4px 0 0">연결됨 · 이 폰은 <b id="famwho"></b></p>
       <div class="code" id="famcode"></div>
@@ -1023,7 +1023,7 @@ function famUI(){
   else{const d=new Date(famAt||Date.now());t=famAt?'가족 폰과 맞췄어 ('+d.getHours()+':'+pad(d.getMinutes())+')':'';stl.className='st'}
   stl.textContent=t;
   bar.textContent=fam.role==='parent'?'👀 주하 플래너를 가족 코드로 같이 보고 있어요':'👨‍👩‍👧 엄마·아빠 폰에서도 같이 보여';bar.classList.add('on');
-  foot.textContent='체크한 내용과 바꾼 일정은 가족 코드로 엄마·아빠 폰과 같이 저장돼.';
+  foot.textContent='체크한 내용과 바꾼 일정은 가족 코드로 연결된 엄마·아빠 폰과 함께 저장돼.';
 }
 function famConnect(code,role,fresh){
   code=cleanCode(code);
