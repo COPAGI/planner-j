@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ff5c93'/%3E%3Cpath d='M48 16L56.2 38.7 80.3 39.5 61.3 54.3 68 77.5 48 64 28 77.5 34.7 54.3 15.7 39.5 39.8 38.7Z' fill='%23ffc531' stroke='%23e59a00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Ccircle cx='55' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Cpath d='M43 55q5 4 10 0' fill='none' stroke='%234a1c3a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23ff5c93'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="plan-data.js?v=20261225"></script>
+<script src="plan-data.js?v=20261225b"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -598,7 +598,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}cloud
 if(pinMoved)save();
 const PD=window.PLAN_DATA&&typeof window.PLAN_DATA==='object'?window.PLAN_DATA:{books:{},juha:[],fallback:'https://primary.ebs.co.kr/'};
 const bookOf=id=>(PD.books||{})[id]||null;
-const lecUrl=b=>{const u=b&&b.link||PD.fallback||'';return /^https:\/\//.test(u)?u:''};
+const lecUrl=(b,n)=>{if(b&&b.nolink)return '';let u=b&&b.link||PD.fallback||'';
+  const l=b&&Array.isArray(b.lects)&&n?b.lects[n-1]:null;if(l&&/^LS\d+$/.test(l)&&/courseId=\d+$/.test(u))u+='&lectId='+l;
+  return /^https:\/\/[a-z0-9.-]*ebs\.co\.kr\//.test(u)?u:''};
 // 주하 할 일 이름 → 교재 (plan-data.js의 juha 규칙)
 const juhaBook=(name,mode)=>{for(const r of PD.juha||[]){if(r&&r.has&&String(name).includes(r.has)&&r[mode])return bookOf(r[mode])}return null};
 const $=id=>document.getElementById(id);
@@ -873,11 +875,11 @@ function juhoPlan(d){const k=dkey(d),wd=d.getDay();
   if(wd<1||wd>4)return{msg:'금~일은 주호도 공부 쉬는 날이에요.'};
   if(JH_OFF[k])return{msg:'설 연휴라 쉬어요.'};
   const w=Math.max(1,Math.round((monday(d)-parseK(JH0))/6048e5)+1),mw=wd===1||wd===3;
-  let kor,kb=null;if(k>JH_END){kor=mw?'국어 EBS 강의 + 교재':'『쓰기가 문해력이다 P단계』 + EBS 강의';if(!mw)kb='ssgP'}
-  else if(mw){if(w<=5){kor='『어휘가 문해력이다 P단계』 '+((w-1)*2+(wd===1?1:2))+'강 + EBS 강의';kb='eohwiP'}else{kor='『ERI 독해가 문해력이다 P단계』 + EBS 강의';kb='eriP'}}
+  let kor,kb=null,ln=0;if(k>JH_END){kor=mw?'국어 EBS 강의 + 교재':'『쓰기가 문해력이다 P단계』 + EBS 강의';if(!mw)kb='ssgP'}
+  else if(mw){if(w<=5){ln=(w-1)*2+(wd===1?1:2);kor='『어휘가 문해력이다 P단계』 '+ln+'강 + EBS 강의';kb='eohwiP'}else{kor='『ERI 독해가 문해력이다 P단계』 + EBS 강의';kb='eriP'}}
   else{kor='『쓰기가 문해력이다 P단계』 + EBS 강의';kb='ssgP'}
   const note=k<JH0?'12월 28일(월)부터 시작해요. 아래는 첫 주 모습이에요.':(k>JH_END?'8주 계획은 2월 19일에 끝났어요. 다음 교재는 엄마·아빠랑 정해요.':w+'주차');
-  return{note,pre:k<JH0,rows:[['7:00','국어 25분',kor,kb],['7:25','쌍자음 낱말 5분','막혔던 낱말 3개 다시 읽기',null],['7:30','영어 파닉스 10분',mw?'Touch! 파닉스':'리틀송·펭톡 파닉스',mw?'touch':'little']]}}
+  return{note,pre:k<JH0,rows:[['7:00','국어 25분',kor,kb,ln],['7:25','쌍자음 낱말 5분','막혔던 낱말 3개 다시 읽기',null],['7:30','영어 파닉스 10분',mw?'Touch! 파닉스':'리틀송·펭톡 파닉스',mw?'touch':'little']]}}
 const jhDay=k=>(st.jh||{})[k]||{};
 const jhAll=k=>JSTEP.every(s=>jhDay(k)[s[0]]);
 const jhWeek=()=>[1,2,3,4].filter(w=>jhAll(dkey(dateOf(w)))).length;
@@ -921,7 +923,7 @@ function renderJh(){
   if(!p.rows||p.pre){h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일 월요일부터 시작해!':'오늘은 쉬는 날이야!'}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':esc(p.msg||'')+' 신나게 놀자 ⚾'}</p></div>`;box.innerHTML=h;return}
   const cur=JSTEP.findIndex(s=>!dn[s[0]]);
   h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const [id,ic,big,min]=s,r=p.rows[i],done=!!dn[id],isCur=i===cur;
-    const bk=r[3]?bookOf(r[3]):null,url=r[3]?lecUrl(bk):'';
+    const bk=r[3]?bookOf(r[3]):null,url=r[3]?lecUrl(bk,r[4]):'';
     let body='';
     if(done)body=`<div class="wide" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span class="jok">✓ 홈런!</span><button class="jundo" data-jundo="${id}">되돌리기</button></div>`;
     else if(isCur){const run=jrun&&jrun.step===id,left=run?jhLeft():min*60000,frac=left/(min*60000);
@@ -939,7 +941,7 @@ $('jh-app').addEventListener('click',e=>{
   const k=tk(),d=now(),p=juhoPlan(d);
   const g=e.target.closest('[data-jgo]');
   if(g){const id=g.dataset.jgo,i=JSTEP.findIndex(s=>s[0]===id),r=p.rows&&p.rows[i];if(!r)return;
-    const url=r[3]?lecUrl(bookOf(r[3])):'';
+    const url=r[3]?lecUrl(bookOf(r[3]),r[4]):'';
     if(!(jrun&&jrun.step===id&&jrun.k===k)){jrun={k,step:id,at:Date.now(),min:JSTEP[i][3]};jrunSave()}
     if(url){try{window.open(url,'_blank','noopener')}catch(x){}}
     renderJh();return}

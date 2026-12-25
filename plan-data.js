@@ -1,25 +1,38 @@
 // 주하·주호 플래너 교재·강의 자료 (화면 코드와 따로 둔 파일)
 // 교재·강의 주소·학습 방법이 바뀌면 이 파일만 고치면 됩니다.
 // 이 파일은 누구나 볼 수 있는 곳에 올라가니 이름·비밀번호·가족 코드 같은 개인정보는 넣지 마세요.
-// link: 확인된 EBS 강좌 상세 주소. 아직 확인 전이면 null로 두면 'EBS 초등' 첫 화면이 열립니다.
+// link: EBS 강좌 상세 주소(12/25 EBS 초등 공식 사이트에서 확인). null이면 'EBS 초등' 첫 화면, nolink:true면 강의 버튼 없음.
 window.PLAN_DATA={
- ver:'2026-12-25',
+ ver:'2026-12-25b',
  fallback:'https://primary.ebs.co.kr/',
  books:{
-  mjw42:{name:'만점왕 4-2 (복습)',link:null,how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
-  mjw51:{name:'만점왕 5-1',link:null,how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
-  dok5:{name:'EBS 4주 완성 독해력 5단계',link:null,how:'하루 4쪽. 글을 먼저 읽고 문제를 푼 뒤 강의로 확인해'},
-  ssg:{name:'쓰기가 문해력이다',link:null,how:'먼저 혼자 써 보고, 강의에서 고칠 점을 확인해'},
-  hks:{name:'초등 스토리 한국사',link:null,how:'강의 20분 듣고 기억나는 사람 한 명 말해 보기'},
-  eohwiP:{name:'어휘가 문해력이다 P단계',link:null,how:'강의 보면서 교재 한 강'},
-  eriP:{name:'ERI 독해가 문해력이다 P단계',link:null,how:'강의 보면서 교재 한 강'},
-  ssgP:{name:'쓰기가 문해력이다 P단계',link:null,how:'강의 보면서 교재 한 강'},
-  touch:{name:'Touch! 파닉스',link:null,how:'노래 따라 부르기'},
-  little:{name:'리틀송·펭톡 파닉스',link:null,how:'노래 따라 부르기'}
+  // 12월(4-2 복습): 과목별 만점왕 강좌
+  mjw42su:{name:'만점왕 수학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006221',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
+  mjw42ko:{name:'만점왕 국어 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006257',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
+  mjw42sa:{name:'만점왕 사회 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006223',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
+  mjw42gw:{name:'만점왕 과학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006225',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
+  // 방학(5-1 예습): 수학은 만점왕 수학 5-1, 국어·사회·과학은 만점왕 통합본 5-1 (70강)
+  mjw51su:{name:'만점왕 수학 5-1',link:'https://primary.ebs.co.kr/course/view?courseId=100007146',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
+  mjw51th:{name:'만점왕 통합본 국어·사회·과학 5-1',link:'https://primary.ebs.co.kr/course/view?courseId=100007207',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
+  dok5:{name:'2022개정 4주 완성 독해력 5단계 (20강)',link:'https://primary.ebs.co.kr/course/view?courseId=100006270',how:'하루 4쪽. 글을 먼저 읽고 문제를 푼 뒤 강의로 확인해'},
+  // 주하 쓰기가 문해력이다는 단계를 아직 안 정해서 쓰기 강좌 목록으로 연다
+  ssg:{name:'쓰기가 문해력이다 (단계 고르기)',link:'https://primary.ebs.co.kr/course/series/list?seriesId=S00136',how:'먼저 혼자 써 보고, 강의에서 고칠 점을 확인해'},
+  hks:{name:'초등 스토리 한국사(1) (24강)',link:'https://primary.ebs.co.kr/course/view?courseId=10016271',how:'강의 20분 듣고 기억나는 사람 한 명 말해 보기'},
+  // 주호. lects: 강의 순서대로의 회차 번호(1강부터). 있으면 그날 회차로 바로 연다
+  eohwiP:{name:'어휘가 문해력이다 P단계 (10강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004667',how:'강의 보면서 교재 한 강',
+   lects:['LS00000000152375818','LS00000000152375819','LS00000000152375820','LS00000000152375821','LS00000000152375822','LS00000000152375823','LS00000000152375824','LS00000000152375825','LS00000000152375826','LS00000000152375827']},
+  eriP:{name:'ERI 독해가 문해력이다 P단계 (21강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004431',how:'강의 보면서 교재 한 강'},
+  ssgP:{name:'쓰기가 문해력이다 P단계 (20강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004143',how:'강의 보면서 교재 한 강'},
+  touch:{name:'Touch! 초등 영어 – 파닉스 (52강)',link:'https://primary.ebs.co.kr/course/view?courseId=10029514',how:'노래 따라 부르기'},
+  // 리틀송·펭톡은 EBS 초등 강좌가 아니라서 강의 버튼 없이 시작만
+  little:{name:'리틀송·펭톡 파닉스',link:null,nolink:true,how:'노래 따라 부르기'}
  },
  // 주하 할 일 이름에 아래 글자가 들어 있으면 그 교재의 강의 버튼과 방법이 붙습니다. dec=12월 시간표, vac=겨울방학 시간표
  juha:[
-  {has:'만점왕',dec:'mjw42',vac:'mjw51'},
+  {has:'만점왕 수학',dec:'mjw42su',vac:'mjw51su'},
+  {has:'만점왕 국어',dec:'mjw42ko',vac:'mjw51th'},
+  {has:'만점왕 사회',dec:'mjw42sa',vac:'mjw51th'},
+  {has:'만점왕 과학',dec:'mjw42gw',vac:'mjw51th'},
   {has:'독해력 5단계',vac:'dok5'},
   {has:'쓰기가 문해력이다',vac:'ssg'},
   {has:'한국사',vac:'hks'}
