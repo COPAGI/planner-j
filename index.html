@@ -245,6 +245,7 @@ body[data-who=juha]:not([data-tab=today]) .hero{display:none!important}
 .tag.ord{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pinkink)}
 .acts{display:flex;gap:6px}
 .chk,.go{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
+a.go.golec{background:var(--pink);border-color:var(--pink);color:#fff;text-decoration:none}
 .chk svg,.go svg{width:22px;height:22px}
 .chk[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
 .row.fix .nm,.row.rest .nm{font-weight:400;color:var(--soft)}
@@ -1007,6 +1008,8 @@ $('plan').addEventListener('click',e=>{
 });
 $('plan').addEventListener('input',e=>{if(e.target.id==='goal'){planOf(tk()).goal=e.target.value;save()}});
 
+// 주하 할 일 → EBS 강의 주소(없으면 '')
+const lu0=it=>{if(!checkable(it))return '';const bk=juhaBook(it[2],st.mode);return bk?lecUrl(bk):''};
 function renderList(){
   const n0=now(),isToday=view===n0.getDay(),nm=n0.getHours()*60+n0.getMinutes(),d=dateOf(view);
   const its=itemsOn(d);
@@ -1023,7 +1026,7 @@ function renderList(){
     else if(ck&&cur)tag+='<span class="tag now">지금 할 차례</span>';
     else if(ck&&isToday&&nm>=e)tag+='<span class="tag late">아직 안 했어</span>';
     const cls=['row',it[3]==='z'?'fix':'',it[3]==='s'?'rest':'',done?'isdone':'',cur?'cur':''].join(' ');
-    const acts=ck?`<div class="acts"><button class="go" data-go="${i}" aria-label="${esc(it[2])} 스톱워치 시작">${PLAY}</button><button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
+    const acts=ck?`<div class="acts">${lu0(it)?`<a class="go golec" href="${esc(lu0(it))}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기">${PLAY}</a>`:''}<button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
     const bk=ck?juhaBook(it[2],st.mode):null,lu=bk?lecUrl(bk):'';
     const lec=lu?`<a class="lec lecbig" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기"><b aria-hidden="true">▶</b>강의 보기</a>`:(ck&&it[3]!=='z'&&it[3]!=='s'?'<span class="nolec">강의 없음 · 직접 해요</span>':'');
     return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><span class="ic" aria-hidden="true">${iconFor(it[2])}</span><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}${lec}</div>${acts}</li>`;
@@ -1048,7 +1051,8 @@ function renderNext(){
     const it=its[i],s=mins(it[0]),diff=s-nm;
     const when=diff>0?(diff>=60?Math.floor(diff/60)+'시간 '+(diff%60)+'분 뒤':diff+'분 뒤')+' 시작 ('+fmt(it[0])+')':(nm<s+it[1]?'지금 할 시간이야':'시간이 지났어. 지금 해볼까?');
     html=`<div class="txt"><div class="lab">지금 할 일 · 남은 일 ${todo.length}개</div><div class="what">${esc(it[2])}</div><div class="when">${when}</div>${skt}</div>`;
-    go=`<button class="go" data-ngo="${i}" aria-label="${esc(it[2])} 스톱워치 시작">${PLAY}</button>`;
+    // 12/26 지영님: ▶는 스톱워치 대신 바로 EBS 강의
+    go=lu0(it)?`<a class="go golec" href="${esc(lu0(it))}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기">${PLAY}</a>`:'';
   }
   $('next').innerHTML=ring+html+go;
 }
