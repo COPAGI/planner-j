@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ff5c93'/%3E%3Cpath d='M48 16L56.2 38.7 80.3 39.5 61.3 54.3 68 77.5 48 64 28 77.5 34.7 54.3 15.7 39.5 39.8 38.7Z' fill='%23ffc531' stroke='%23e59a00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Ccircle cx='55' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Cpath d='M43 55q5 4 10 0' fill='none' stroke='%234a1c3a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23ff5c93'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="plan-data.js?v=20261225d"></script>
+<script src="plan-data.js?v=20261225e"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -572,9 +572,9 @@ const S={
  },
  vac:{
   1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['13:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['13:20',10,'EBSe 필수영단어','p']],
-  2:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 사회','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',20,'펀리딩 따라 읽기·녹음','f'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']],
+  2:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 사회','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',20,'펀리딩 따라 읽기·녹음','f'],['15:50',10,'EBSe 필수영단어','p'],['16:00',30,'매일 쉬운 스토리 한국사','x']],
   3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['11:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
-  4:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 과학','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',15,'펀리딩 따라 읽기·녹음','f'],['15:45',5,'AI 펭톡 말하기','x'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']]
+  4:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 과학','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',15,'펀리딩 따라 읽기·녹음','f'],['15:45',5,'AI 펭톡 말하기','x'],['15:50',10,'EBSe 필수영단어','p'],['16:00',30,'매일 쉬운 스토리 한국사','x']]
  }
 };
 const DN=['일','월','화','수','목','금','토'];
@@ -669,8 +669,16 @@ function migrateDok(o){let ch=false;const fix=x=>{const i=String(x).indexOf('|')
   Object.keys(o.checks||{}).forEach(k=>{if(k<tk())return;const c=o.checks[k];if(!c||typeof c!=='object')return;Object.keys(c).forEach(x=>{const n=fix(x);if(!n)return;if(c[n]===undefined)c[n]=c[x];delete c[x];ch=true})});
   Object.keys(o.plans||{}).forEach(k=>{if(k<tk())return;const p=o.plans[k];if(!p||!Array.isArray(p.order))return;p.order=p.order.map(x=>{const n=fix(x);if(!n)return x;ch=true;return n})});
   return ch}
+// 12/25 지영님 결정: 한국사 강좌를 '초등 스토리 한국사'(20분)에서 '매일 쉬운 스토리 한국사'(30분, 교재 4쪽)로 (편집한 시간표, 오늘·앞으로의 체크와 계획 순서만)
+const HKS_OLD='초등 스토리 한국사',HKS='매일 쉬운 스토리 한국사';
+function migrateHks(o){let ch=false;const fix=x=>{const i=String(x).indexOf('|');if(i<0||String(x).slice(i+1)!==HKS_OLD)return null;return String(x).slice(0,i)+'|'+HKS};
+  ['dec','vac'].forEach(m=>{const c=(o.custom||{})[m]||{};Object.keys(c).forEach(w=>{if(!Array.isArray(c[w]))return;c[w]=c[w].map(it=>{if(Array.isArray(it)&&String(it[2])===HKS_OLD){ch=true;return [it[0],+it[1]===20?30:it[1],HKS,it[3]]}return it})})});
+  Object.keys(o.checks||{}).forEach(k=>{if(k<tk())return;const c=o.checks[k];if(!c||typeof c!=='object')return;Object.keys(c).forEach(x=>{const n=fix(x);if(!n)return;if(c[n]===undefined)c[n]=c[x];delete c[x];ch=true})});
+  Object.keys(o.plans||{}).forEach(k=>{if(k<tk())return;const p=o.plans[k];if(!p||!Array.isArray(p.order))return;p.order=p.order.map(x=>{const n=fix(x);if(!n)return x;ch=true;return n})});
+  return ch}
 try{if(migrateV3(st))save()}catch(e){}
 try{if(migrateDok(st))save()}catch(e){}
+try{if(migrateHks(st))save()}catch(e){}
 
 // 그날 기록을 저장해 둔다 (나중에 시간표가 바뀌어도 달력에서 그대로 보이게)
 function snap(d){const k=dkey(d),its=itemsOn(d).filter(checkable);
@@ -1113,7 +1121,7 @@ function merge3(base,loc,rem){base=base||{};const o={};
 let famBusy=false,famAgain=false,famTimer=0,famErr='',famAt=0;
 const famDirty=()=>!!fam.code&&!same(st,fam.base);
 let famRender=false;
-function adopt(next){try{migrateV3(next)}catch(e){}try{migrateDok(next)}catch(e){}if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+function adopt(next){try{migrateV3(next)}catch(e){}try{migrateDok(next)}catch(e){}try{migrateHks(next)}catch(e){}if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   if(st.checks[tk()])snap(now());if(typing())famRender=true;else renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(famRender&&!typing()){famRender=false;renderAll()}},50));
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!a.closest('#c-fam')||$('ov').classList.contains('show')};

@@ -3,7 +3,7 @@
 // 이 파일은 누구나 볼 수 있는 곳에 올라가니 이름·비밀번호·가족 코드 같은 개인정보는 넣지 마세요.
 // link: EBS 강좌 상세 주소(12/25 EBS 초등 공식 사이트에서 확인). null이면 'EBS 초등' 첫 화면, nolink:true면 강의 버튼 없음.
 window.PLAN_DATA={
- ver:'2026-12-25d',
+ ver:'2026-12-25e',
  fallback:'https://primary.ebs.co.kr/',
  books:{
   // 12월(4-2 복습): 과목별 만점왕 강좌
@@ -16,7 +16,8 @@ window.PLAN_DATA={
   mjw51th:{name:'만점왕 통합본 국어·사회·과학 5-1',link:'https://primary.ebs.co.kr/course/view?courseId=100007207',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
   dok5:{name:'2022개정 4주 완성 독해력 5단계 (20강)',link:'https://primary.ebs.co.kr/course/view?courseId=100006270',how:'하루 4쪽. 글을 먼저 읽고 문제를 푼 뒤 강의로 확인해'},
   dok6:{name:'2022개정 4주 완성 독해력 6단계 (20강)',link:'https://primary.ebs.co.kr/course/view?courseId=100006271',how:'하루 4쪽. 글을 먼저 읽고 문제를 푼 뒤 강의로 확인해'},
-  hks:{name:'초등 스토리 한국사(1) (24강)',link:'https://primary.ebs.co.kr/course/view?courseId=10016271',how:'강의 20분 듣고 기억나는 사람 한 명 말해 보기'},
+  // 12/25 지영님 결정: 새 강좌(교재 『매일 쉬운 스토리 한국사 1』 한 강에 4쪽), 화·목 하루 1강
+  hks:{name:'매일 쉬운 스토리 한국사① (30강)',link:'https://primary.ebs.co.kr/course/view?courseId=100007163',how:'강의 보고 교재 4쪽 풀기'},
   // 주호. lects: 강의 순서대로의 회차 번호(1강부터). 있으면 그날 회차로 바로 연다
   eohwiP:{name:'어휘가 문해력이다 P단계 (10강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004667',how:'강의 보면서 교재 한 강',
    lects:['LS00000000152375818','LS00000000152375819','LS00000000152375820','LS00000000152375821','LS00000000152375822','LS00000000152375823','LS00000000152375824','LS00000000152375825','LS00000000152375826','LS00000000152375827']},
