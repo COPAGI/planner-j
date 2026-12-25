@@ -194,6 +194,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .engweek b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink);display:inline-block;width:26px}
 .how{border:2px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:0 10px;font-size:14px;margin-left:6px;color:var(--pinkink)}
 .engnote b{font-family:Jua,sans-serif;font-weight:400;color:var(--pinkink)}
+.jplan .engweek b{width:auto;margin-right:6px}
+#juho-list .engstep .hd b{color:var(--pinkink);font-weight:400;margin-right:6px}
 </style>
   <section class="card" data-pane="today" id="c-eng" aria-labelledby="h-eng">
     <h2 id="h-eng">영어 루틴 (EBS)</h2>
@@ -219,6 +221,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="btn wide howopen" data-how="lv">📂 영어 학습 방법 방 열기</button>
     </div>
     <p class="engnote">월~목은 이 순서로 30분! 금~일은 책상 공부 쉬는 날이야.</p>
+  </section>
+
+  <section class="card" data-pane="today" id="c-juho" aria-labelledby="h-juho">
+    <h2 id="h-juho">🦖 주호 공부 시간</h2>
+    <p class="sub" id="juho-sub">월~목 저녁 7:00~7:40 · EBS 강의 들으며 하기</p>
+    <div class="eng" id="juho-list"></div>
+    <details class="jplan" style="margin-top:10px"><summary style="cursor:pointer;font-family:Jua,sans-serif;font-size:18px;min-height:32px">8주 교재 계획 보기 (12/28~2/19)</summary>
+      <ul class="engweek" style="margin-top:6px">
+        <li><b>1~5주</b> 월·수 『어휘가 문해력이다 P단계』 (10강, 하루 1강)</li>
+        <li><b>6~8주</b> 월·수 『ERI 독해가 문해력이다 P단계』 (21강)</li>
+        <li><b>8주 내내</b> 화·목 『쓰기가 문해력이다 P단계』</li>
+        <li><b>쉼</b> 설 연휴 2월 8일(월)·9일(화)</li>
+      </ul>
+    </details>
+    <p class="engnote">책은 밤 8:30~9:00 가족 독서 시간에 읽어요.</p>
   </section>
 
 <style>
@@ -489,10 +506,10 @@ const S={
   5:[['16:45',135,'에어로빅학원','z'],['19:00',60,'댄스 수업','z']]
  },
  vac:{
-  1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'4주 완성 독해력','x'],['13:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['13:20',10,'EBSe 필수영단어','p']],
-  2:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 사회','m'],['15:10',15,'4주 완성 독해력','x'],['15:30',20,'펀리딩 따라 읽기·녹음','f'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']],
-  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'4주 완성 독해력','x'],['11:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
-  4:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 과학','m'],['15:10',15,'4주 완성 독해력','x'],['15:30',15,'펀리딩 따라 읽기·녹음','f'],['15:45',5,'AI 펭톡 말하기','x'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']]
+  1:[['09:30',60,'만점왕 수학','m'],['10:40',60,'만점왕 국어','m'],['11:40',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['13:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['13:20',10,'EBSe 필수영단어','p']],
+  2:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 사회','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',20,'펀리딩 따라 읽기·녹음','f'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']],
+  3:[['09:30',60,'만점왕 수학','m'],['10:40',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['11:00',20,'펀리딩 새 책 (듣고 읽기·러닝룸)','f'],['11:20',10,'EBSe 필수영단어','p'],['19:00',60,'댄스 수업','z']],
+  4:[['10:30',140,'에어로빅힙합부 훈련 (신월초 5층 놀이교실)','z'],['14:00',60,'만점왕 과학','m'],['15:10',15,'EBS 4주 완성 독해력 5단계 (하루 4쪽)','x'],['15:30',15,'펀리딩 따라 읽기·녹음','f'],['15:45',5,'AI 펭톡 말하기','x'],['15:50',10,'EBSe 필수영단어','p'],['16:00',20,'초등 스토리 한국사','x']]
  }
 };
 const DN=['일','월','화','수','목','금','토'];
@@ -520,8 +537,12 @@ const tk=()=>dkey(now());
 const items=wd=>{const c=(st.custom[st.mode]||{})[wd];return c||S[st.mode][wd]||[]};
 // 그날만 다른 일정 (학교 안내문 기준). drop: 그날 빼는 일정 이름, add: 그날 더하는 일정 (체크 안 하는 고정 일정만)
 const DAYX={'2027-01-05':{drop:['에어로빅힙합부 훈련 (신월초 5층 놀이교실)'],add:[['11:00',90,'에어로빅힙합부 단체 점심 (특식, 훈련 없음)','z']]}};
-const itemsOn=d=>{const b=items(d.getDay()),x=DAYX[dkey(d)];if(!x)return b;
+let itemsOn=d=>{const b=items(d.getDay()),x=DAYX[dkey(d)];if(!x)return b;
   return b.filter(it=>!(x.drop||[]).includes(it[2])).concat(x.add||[]).sort((a,c)=>mins(a[0])-mins(c[0]))};
+// 주하 방학 국어 책: 방학 1~5주(12/28~1/29)는 독해력 5단계, 6~8주(2/1부터)는 쓰기가 문해력이다
+const DOK='EBS 4주 완성 독해력 5단계 (하루 4쪽)',DOK_OLD='4주 완성 독해력',DOK2='쓰기가 문해력이다',DOK2_FROM='2027-02-01';
+const itemsOnBase=itemsOn;
+itemsOn=d=>{const b=itemsOnBase(d);if(st.mode!=='vac'||dkey(d)<DOK2_FROM)return b;return b.map(it=>it[2]===DOK?[it[0],it[1],DOK2,it[3]]:it)};
 const checkable=it=>'mfprx'.includes(it[3]);
 const ik=it=>it[0]+'|'+it[2];
 const isChecked=(d,it)=>!!(st.checks[dkey(d)]||{})[ik(it)];
@@ -563,7 +584,14 @@ function migrateV3(o){let ch=false;
   ['dec','vac'].forEach(m=>{const c=(o.custom||{})[m]||{};Object.keys(c).forEach(w=>{if(!Array.isArray(c[w]))return;const nn=frNew(+w);if(!nn)return;
     c[w]=c[w].map(it=>{if(Array.isArray(it)&&FR_OLD.includes(String(it[2]))){ch=true;return [it[0],it[1],nn,it[3]]}return it})})});
   return ch}
+// 옛 이름 '4주 완성 독해력'을 새 이름으로 (편집한 방학 시간표, 오늘·앞으로의 체크와 계획 순서만)
+function migrateDok(o){let ch=false;const fix=x=>{const i=String(x).indexOf('|');if(i<0||String(x).slice(i+1)!==DOK_OLD)return null;return String(x).slice(0,i)+'|'+DOK};
+  ['dec','vac'].forEach(m=>{const c=(o.custom||{})[m]||{};Object.keys(c).forEach(w=>{if(!Array.isArray(c[w]))return;c[w]=c[w].map(it=>{if(Array.isArray(it)&&String(it[2])===DOK_OLD){ch=true;return [it[0],it[1],DOK,it[3]]}return it})})});
+  Object.keys(o.checks||{}).forEach(k=>{if(k<tk())return;const c=o.checks[k];if(!c||typeof c!=='object')return;Object.keys(c).forEach(x=>{const n=fix(x);if(!n)return;if(c[n]===undefined)c[n]=c[x];delete c[x];ch=true})});
+  Object.keys(o.plans||{}).forEach(k=>{if(k<tk())return;const p=o.plans[k];if(!p||!Array.isArray(p.order))return;p.order=p.order.map(x=>{const n=fix(x);if(!n)return x;ch=true;return n})});
+  return ch}
 try{if(migrateV3(st))save()}catch(e){}
+try{if(migrateDok(st))save()}catch(e){}
 
 // 그날 기록을 저장해 둔다 (나중에 시간표가 바뀌어도 달력에서 그대로 보이게)
 function snap(d){const k=dkey(d),its=itemsOn(d).filter(checkable);
@@ -758,7 +786,21 @@ $('calg').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 $('cal-prev').addEventListener('click',()=>{calM--;if(calM<0){calM=11;calY--}renderCal()});
 $('cal-next').addEventListener('click',()=>{calM++;if(calM>11){calM=0;calY++}renderCal()});
 
-function renderAll(){renderDays();renderPlan();renderList();renderNext();renderStickers();renderReview();renderCal();renderNotes();
+// 주호(7세) 공부 시간: 체크는 없고 보기만. 고른 요일 기준으로 그 주 교재를 보여 준다.
+const JH0='2026-12-28',JH_END='2027-02-19',JH_OFF={'2027-02-08':1,'2027-02-09':1};
+function juhoPlan(d){const k=dkey(d),wd=d.getDay();
+  if(wd<1||wd>4)return{msg:'금~일은 주호도 공부 쉬는 날이에요.'};
+  if(JH_OFF[k])return{msg:'설 연휴라 쉬어요.'};
+  const w=Math.max(1,Math.round((monday(d)-parseK(JH0))/6048e5)+1),mw=wd===1||wd===3;
+  let kor;if(k>JH_END)kor=mw?'국어 EBS 강의 + 교재':'『쓰기가 문해력이다 P단계』 + EBS 강의';
+  else if(mw)kor=w<=5?'『어휘가 문해력이다 P단계』 '+((w-1)*2+(wd===1?1:2))+'강 + EBS 강의':'『ERI 독해가 문해력이다 P단계』 + EBS 강의';
+  else kor='『쓰기가 문해력이다 P단계』 + EBS 강의';
+  const note=k<JH0?'12월 28일(월)부터 시작해요. 아래는 첫 주 모습이에요.':(k>JH_END?'8주 계획은 2월 19일에 끝났어요. 다음 교재는 엄마·아빠랑 정해요.':w+'주차');
+  return{note,rows:[['7:00','국어 25분',kor],['7:25','쌍자음 낱말 5분','막혔던 낱말 3개 다시 읽기'],['7:30','영어 파닉스 10분',mw?'Touch! 파닉스':'리틀송·펭톡 파닉스']]}}
+function renderJuho(){const el=$('juho-list');if(!el)return;const d=dateOf(view),p=juhoPlan(d);
+  $('juho-sub').textContent=dayStr(d)+' · '+(p.rows?p.note+' · 저녁 7:00~7:40':'쉬는 날');
+  el.innerHTML=p.rows?p.rows.map(r=>`<div class="engstep"><div class="hd"><b>${esc(r[0])}</b>${esc(r[1])}</div><p class="engnote" style="margin-top:2px">${esc(r[2])}</p></div>`).join(''):`<p class="engnote">${esc(p.msg)}</p>`}
+function renderAll(){renderDays();renderPlan();renderList();renderJuho();renderNext();renderStickers();renderReview();renderCal();renderNotes();
   $('m-dec').setAttribute('aria-pressed',st.mode==='dec');$('m-vac').setAttribute('aria-pressed',st.mode==='vac');
   $('englv').querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b.dataset.lv===st.mode));}
 
@@ -799,7 +841,7 @@ $('goals').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 
 $('dots').innerHTML=Array.from({length:12},(_,i)=>{const a=i/12*2*Math.PI;return `<circle cx="${100+70*Math.sin(a)}" cy="${100-70*Math.cos(a)}" r="${i%3?1.6:3}" fill="var(--line)"/>`}).join('');
 
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;view=+b.dataset.w;renderDays();renderPlan();renderList()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;view=+b.dataset.w;renderDays();renderPlan();renderList();renderJuho()});
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]'),g=e.target.closest('[data-go]');
   const d=dateOf(view),k=dkey(d);
@@ -916,7 +958,7 @@ function merge3(base,loc,rem){base=base||{};const o={};
 let famBusy=false,famAgain=false,famTimer=0,famErr='',famAt=0;
 const famDirty=()=>!!fam.code&&!same(st,fam.base);
 let famRender=false;
-function adopt(next){try{migrateV3(next)}catch(e){}if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+function adopt(next){try{migrateV3(next)}catch(e){}try{migrateDok(next)}catch(e){}if(same(next,st))return;st=next;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   if(st.checks[tk()])snap(now());if(typing())famRender=true;else renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(famRender&&!typing()){famRender=false;renderAll()}},50));
 const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!a.closest('#c-fam')||$('ov').classList.contains('show')};
