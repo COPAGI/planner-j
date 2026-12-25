@@ -111,6 +111,21 @@ body[data-who=juha] #c-juho{display:none}
 .jok{font-family:Jua,sans-serif;font-size:24px;color:var(--mint)}
 .jundo{border:2px solid var(--line);background:transparent;border-radius:999px;min-height:48px;padding:0 16px;font-size:17px;justify-self:start}
 .jh-foot{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.jh-days{display:flex;gap:8px}
+.jh-days .dy{display:grid;justify-items:center;gap:4px;font-size:15px;color:var(--soft)}
+.jh-days .dy b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:3px dashed var(--line);font-size:28px;line-height:1}
+.jh-days .dy.on b{border:0}
+.jh-days .dy.today{color:var(--pinkink);font-weight:700}
+.jh-days .dy.today b{border-color:var(--pink);border-style:solid}
+.jh-days .dy.off b{border-style:dotted;font-size:14px}
+.jh-sec{font-family:Jua,sans-serif;font-size:22px;margin:18px 4px 0}
+.jh-prev .jh-step{opacity:.5}
+.jh-read{background:var(--paper);border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 2px 0 var(--line);display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 14px;align-items:center}
+.jh-read .ic{width:64px;height:64px;border-radius:20px;background:var(--gray);display:grid;place-items:center;font-size:36px}
+.jh-read.done .ic{background:var(--mintbg)}
+.jh-read .big{font-family:Jua,sans-serif;font-size:24px}
+.jh-read .small{font-size:15px;color:var(--soft)}
+.jh-read .wide{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .jcel{position:fixed;inset:0;display:none;place-items:center;z-index:20;background:rgba(10,30,60,.35)}
 .jcel.show{display:grid}
 .jcel div{background:var(--paper);border-radius:30px;padding:26px 30px;text-align:center;font-family:Jua,sans-serif;font-size:40px;line-height:1.2;animation:pop .5s ease-out}
@@ -895,7 +910,7 @@ const jhAll=k=>JSTEP.every(s=>jhDay(k)[s[0]]);
 const jhWeek=()=>[1,2,3,4].filter(w=>jhAll(dkey(dateOf(w)))).length;
 function renderJuho(){const el=$('juho-list');if(!el)return;const d=dateOf(view),p=juhoPlan(d),k=dkey(d),dn=jhDay(k);
   $('juho-sub').textContent=dayStr(d)+' · '+(p.rows?p.note+' · 저녁 7:00~7:40':'쉬는 날');
-  const stat=p.rows&&!p.pre&&k<=tk()?`<p class="jhstat">${JSTEP.filter(s=>dn[s[0]]).length}/3 했어요 · 이번 주 홈런 ${jhWeek()}/4</p>`:'';
+  const stat=p.rows&&!p.pre&&k<=tk()?`<p class="jhstat">${JSTEP.filter(s=>dn[s[0]]).length}/3 했어요 · 이번 주 홈런 ${jhWeek()}/4${dn.read?' · 책 읽음 📚':''}</p>`:'';
   el.innerHTML=p.rows?stat+p.rows.map((r,i)=>`<div class="engstep"><div class="hd"><b>${esc(r[0])}</b>${esc(r[1])}${dn[JSTEP[i][0]]?' <span class="tag done">끝!</span>':''}</div><p class="engnote" style="margin-top:2px">${esc(r[2])}</p></div>`).join(''):`<p class="engnote">${esc(p.msg)}</p>`}
 
 // ===== 누가 쓰는지 (이 기기에만 기억) =====
@@ -925,13 +940,25 @@ let jcelT=0;
 function jcel(html){const c=$('jcel');c.innerHTML='<div>'+html+'</div>';c.classList.add('show');clearTimeout(jcelT);jcelT=setTimeout(()=>c.classList.remove('show'),2600)}
 $('jcel').addEventListener('click',()=>$('jcel').classList.remove('show'));
 function jhLeft(){if(!jrun)return 0;return Math.max(0,jrun.min*60000-(Date.now()-jrun.at))}
+// 이번 주 월~목 홈런 판: 한 날은 ⚾, 아직 안 한 날·지난 날은 빈 동그라미(실패 표시 없음), 설 연휴는 '쉼'
+function jhBoard(k,wk){const cells=[1,2,3,4].map(w=>{const dd=dateOf(w),dk=dkey(dd),on=jhAll(dk),off=!!JH_OFF[dk];
+    return `<div class="dy${on?' on':''}${dk===k?' today':''}${off?' off':''}"><b>${on?'⚾':(off?'쉼':'')}</b>${DN[w]}</div>`}).join('');
+  return `<div class="jh-week"><div class="jh-days" aria-label="이번 주 홈런 판">${cells}</div><div>이번 주 홈런 ${wk}/4${wk>=4?' · 캐치볼 하자!':' · 4개 모으면 캐치볼!'}</div></div>`}
+// 다음 공부 날 (쉬는 날 화면에 미리 보여 줌)
+function jhNext(d){const s0=dkey(d)<JH0?parseK(JH0):null;if(s0){const p=juhoPlan(s0);return p.rows?{d:s0,p}:null}
+  for(let i=1;i<=10;i++){const dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12),p=juhoPlan(dd);if(p.rows&&!p.pre)return{d:dd,p}}return null}
+// 밤 8:30 가족 독서: 책 다 읽으면 누르기 (홈런과는 따로, 주말엔 하고 싶으면)
+function jhRead(k,d){const wd=d.getDay(),done=!!jhDay(k).read,wkend=wd===0||wd===5||wd===6;
+  return `<div class="jh-read${done?' done':''}"><div class="ic" aria-hidden="true">📚</div><div class="tx"><div class="big">밤 8:30 가족 책 읽기</div><div class="small">${wkend?'주말엔 읽고 싶으면 읽어요':'엄마·아빠랑 같이 책 읽는 시간'}</div></div>
+    <div class="wide">${done?'<span class="jok">✓ 책 다 읽었어!</span><button class="jundo" data-jread="0">되돌리기</button>':'<button class="jdone" data-jread="1">📚 책 다 읽었어!</button>'}</div></div>`}
 function renderJh(){
   const box=$('jh-app');if(who!=='juho'){box.innerHTML='';return}
   const d=now(),k=dkey(d),p=juhoPlan(d),dn=jhDay(k),wk=jhWeek();
   if(jrun&&jrun.k!==k){jrun=null;jrunSave()}
-  const balls=[1,2,3,4].map(i=>`<span class="${i<=wk?'on':''}">${i<=wk?'⚾':''}</span>`).join('');
-  let h=`<div class="jh-week"><div class="jh-balls" aria-hidden="true">${balls}</div><div>이번 주 홈런 ${wk}/4${wk>=4?' · 캐치볼 하자!':' · 4개 모으면 캐치볼!'}</div></div>`;
-  if(!p.rows||p.pre){h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일 월요일부터 시작해!':'오늘은 쉬는 날이야!'}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':esc(p.msg||'')+' 신나게 놀자 ⚾'}</p></div>`;box.innerHTML=h;return}
+  let h=jhBoard(k,wk);
+  if(!p.rows||p.pre){h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일 월요일부터 시작해!':'오늘은 쉬는 날이야!'}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':esc(p.msg||'')+' 신나게 놀자 ⚾'}</p></div>`;
+    const nx=jhNext(d);if(nx)h+=`<h3 class="jh-sec">다음 공부 날 · ${esc(dayStr(nx.d))} 저녁 7시</h3><ol class="jh-steps jh-prev" aria-label="다음 공부 날 미리 보기">`+JSTEP.map((s,i)=>{const r=nx.p.rows[i];return `<li class="jh-step later"><div class="ic" aria-hidden="true">${s[1]}</div><div class="tx"><div class="big">${s[2]}</div><div class="small">${s[3]}분 · ${esc(r[2])}</div></div></li>`}).join('')+'</ol>';
+    h+=jhRead(k,d);box.innerHTML=h;return}
   const cur=JSTEP.findIndex(s=>!dn[s[0]]);
   h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const [id,ic,big,min]=s,r=p.rows[i],done=!!dn[id],isCur=i===cur;
     const bk=r[3]?bookOf(r[3]):null,url=r[3]?lecUrl(bk,r[4]):'';
@@ -943,6 +970,7 @@ function renderJh(){
         <div class="jbtns"><button class="jgo" data-jgo="${id}">${url?'▶ 강의 보기':'▶ 시작'}</button><button class="jdone" data-jdone="${id}">✓ 다 했어!</button></div></div>`}
     return `<li class="jh-step ${done?'done':(isCur?'cur':'later')}"><div class="ic" aria-hidden="true">${ic}</div><div class="tx"><div class="big">${big}</div><div class="small">${min}분 · ${esc(r[2])}</div></div>${body}</li>`}).join('')+'</ol>';
   if(cur<0)h+=`<div class="jh-rest"><div class="jua">오늘 공부 끝! ⚾⚾⚾</div><p class="sub" style="margin:6px 0 0">책은 밤 8:30 가족 독서 시간에 읽어요</p></div>`;
+  h+=jhRead(k,d);
   h+=`<div class="jh-foot"><button class="sbtn" id="jh-snd" aria-pressed="${jsnd}">${jsnd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>`;
   box.innerHTML=h}
 function tickJh(){if(who!=='juho'||!jrun)return;const i=$('jbar-i'),t=$('jhint');if(!i)return;const left=jhLeft();
@@ -963,6 +991,9 @@ $('jh-app').addEventListener('click',e=>{
     renderJh();renderJuho();setTimeout(()=>{const b=$('jh-app').querySelector('.jgo');if(b)b.focus()},30);return}
   const u=e.target.closest('[data-jundo]');
   if(u){const id=u.dataset.jundo,o=Object.assign({},st.jh[k]||{});delete o[id];if(Object.keys(o).length)st.jh[k]=o;else delete st.jh[k];save();renderJh();renderJuho();return}
+  const rd=e.target.closest('[data-jread]');
+  if(rd){const o=Object.assign({},st.jh[k]||{});if(rd.dataset.jread==='1'){o.read=1;jbeep([[784,.12],[1047,.25]]);jcel('📚 책 다 읽었어!<small>오늘도 멋진 하루!</small>')}else delete o.read;
+    if(Object.keys(o).length)st.jh[k]=o;else delete st.jh[k];save();renderJh();renderJuho();return}
   if(e.target.closest('#jh-snd')){jsnd=!jsnd;try{localStorage.setItem(JSK,jsnd?'on':'off')}catch(x){}renderJh()}
 });
 function renderAll(){applyWho();renderDays();renderPlan();renderList();renderJuho();renderJh();renderNext();renderStickers();renderReview();renderCal();renderNotes();
