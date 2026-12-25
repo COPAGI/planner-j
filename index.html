@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주하 공부 플래너</title>
+<title>주하 주호 플래너</title>
 <meta name="theme-color" content="#ff5c93">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="주하 플래너">
-<meta name="application-name" content="주하 플래너">
+<meta name="apple-mobile-web-app-title" content="주하 주호 플래너">
+<meta name="application-name" content="주하 주호 플래너">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ff5c93'/%3E%3Cpath d='M48 16L56.2 38.7 80.3 39.5 61.3 54.3 68 77.5 48 64 28 77.5 34.7 54.3 15.7 39.5 39.8 38.7Z' fill='%23ffc531' stroke='%23e59a00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Ccircle cx='55' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Cpath d='M43 55q5 4 10 0' fill='none' stroke='%234a1c3a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23ff5c93'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -169,7 +169,7 @@ body[data-who=juho] .wrap{padding-bottom:calc(var(--tabh) + 34px + env(safe-area
 <header class="top">
   <span class="tape" aria-hidden="true"></span>
   <div>
-    <h1 id="h1">주하의 공부 플래너</h1>
+    <h1 id="h1">주하 주호 플래너</h1>
     <div class="date" id="today">-</div>
   </div>
   <div class="clock" id="clock" aria-live="off">--:--<small>--</small></div>
@@ -950,7 +950,7 @@ const WK='juha-planner-who';
 let who='';try{who=localStorage.getItem(WK)||''}catch(e){}
 if(!['juha','juho','parent'].includes(who))who='';
 function applyWho(){document.body.dataset.who=who||'juha';
-  $('h1').textContent=who==='juho'?'주호의 공부 시간':(who==='parent'?'주하·주호 공부 플래너':'주하의 공부 플래너');
+  $('h1').textContent=who==='juho'?'주호의 공부 시간':(who==='parent'?'주하 주호 플래너':'주하의 공부 플래너');
   $('jh-app').hidden=who!=='juho';
   $('whot').textContent=who==='juho'?'⚾ 주호 공부 중':(who==='parent'?'👪 엄마·아빠 보기':'💃 주하 공부 중');
   document.querySelectorAll('#whos [data-who]').forEach(b=>b.setAttribute('aria-current',b.dataset.who===who?'true':'false'))}
@@ -1358,7 +1358,7 @@ function famUI(){
   else if(famBusy||famDirty()){t='가족 폰과 맞추는 중…';stl.className='st'}
   else{const d=new Date(famAt||Date.now());t=famAt?'가족 폰과 맞췄어 ('+d.getHours()+':'+pad(d.getMinutes())+')':'';stl.className='st'}
   stl.textContent=t;
-  bar.textContent=fam.role==='parent'?'👀 주하 플래너를 가족 코드로 같이 보고 있어요':'👨‍👩‍👧 엄마·아빠 폰에서도 같이 보여';bar.classList.add('on');
+  bar.textContent=fam.role==='parent'?'👀 주하 주호 플래너를 가족 코드로 같이 보고 있어요':'👨‍👩‍👧 엄마·아빠 폰에서도 같이 보여';bar.classList.add('on');
   foot.textContent='체크한 내용과 바꾼 일정은 가족 코드로 연결된 엄마·아빠 폰과 함께 저장돼.';
 }
 function famConnect(code,role,fresh){
