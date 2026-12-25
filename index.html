@@ -105,8 +105,15 @@ body[data-who=juha] #c-juho{display:none}
 .jbar.end i{background:var(--mint)}
 .jbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .jbtns button,.jbtns a{border:0;border-radius:22px;min-height:76px;font-family:Jua,sans-serif;font-size:26px;line-height:1.1;display:grid;place-items:center;text-decoration:none;text-align:center}
-.jh-step:has(>.jlec){opacity:.9!important}
-.jlec{justify-self:start;display:inline-grid;place-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--pink);color:#fff;font-family:Jua,sans-serif;font-size:19px;text-decoration:none}
+.jh-step{grid-template-columns:84px minmax(0,1fr) auto}
+.jh-step:has(>a.jlec){opacity:.92!important}
+.jlec{grid-column:3;grid-row:1;align-self:center;display:grid;justify-items:center;gap:3px;min-width:76px;text-decoration:none;color:var(--pinkink);font-family:Jua,sans-serif;font-size:16px;line-height:1.1}
+.jlec b{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--pink);border:4px solid var(--pink);font-size:28px;font-weight:400;padding-left:4px;box-shadow:0 4px 0 color-mix(in srgb,var(--pink) 35%,transparent)}
+a.jlec:active b{transform:translateY(2px)}
+.jlec.none{display:grid;gap:0;color:var(--soft);font-family:"Gowun Dodum",sans-serif;font-size:13px;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:6px 8px}
+a.lecbig{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin-top:8px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;background:var(--pink);color:#fff;font-family:Jua,sans-serif;font-size:18px;line-height:1;text-decoration:none;box-shadow:0 3px 0 color-mix(in srgb,var(--pink) 60%,#000)}
+a.lecbig b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center;font-size:15px;font-weight:400;padding-left:2px}
+.nolec{display:inline-block;margin-top:6px;font-size:14px;color:var(--soft);border:2px dashed var(--line);border-radius:999px;padding:2px 12px}
 .jgo{background:var(--pink);color:#fff}
 .jdone{background:var(--mint);color:#fff}
 .jhint{font-size:16px;color:var(--soft);margin-top:6px;min-height:22px}
@@ -715,7 +722,9 @@ body[data-who=parent] #rwk-juha{display:none}
     radial-gradient(ellipse 14% 5% at 30% 22%,light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08)) 0 60%,transparent 62%),
     radial-gradient(ellipse 12% 4% at 62% 12%,light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08)) 0 60%,transparent 62%),
     linear-gradient(180deg,light-dark(#7cc4ff,#141d45),light-dark(#d8efff,#2b3a7a));background-attachment:fixed}
-  .myth-m .jh-step .jlec{background:#fff;color:color-mix(in srgb,var(--c) 75%,#000)}
+  .myth-m .jh-step .jlec{color:#fff}
+  .myth-m .jh-step .jlec b{border-color:#fff;color:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+  .myth-m .jh-step .jlec.none{color:#fff;border-color:rgba(255,255,255,.7)}
   body.jh-skin[data-who=juho] .top{background:linear-gradient(120deg,#3a6fd8,#5b8ff0 60%,#e9b949);box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
   body.jh-skin[data-who=juho] .whob{border-color:#e9b949}
   .myth{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -732,7 +741,7 @@ body[data-who=parent] #rwk-juha{display:none}
   body.anim .myth-pal.hop .wing{animation:flap .45s ease-in-out 2}
   .myth-m .jh-nav{margin-bottom:12px}
   .myth-m .jh-steps{margin:0;gap:14px}
-  .myth-m .jh-step{--c:#ef5468;position:relative;grid-template-columns:72px minmax(0,1fr);border:4px solid rgba(255,255,255,.9);border-radius:36px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000),0 12px 24px rgba(20,40,90,.15)}
+  .myth-m .jh-step{--c:#ef5468;position:relative;grid-template-columns:72px minmax(0,1fr) auto;border:4px solid rgba(255,255,255,.9);border-radius:36px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000),0 12px 24px rgba(20,40,90,.15)}
   .myth-m .jh-step:nth-child(2){--c:#f2a51f}
   .myth-m .jh-step:nth-child(3){--c:#3586ec}
   .myth-m .jh-step .ic{width:72px;height:72px;border-radius:50%;font-size:38px;background:#fff;color:#2a2a2a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
@@ -1016,8 +1025,8 @@ function renderList(){
     const cls=['row',it[3]==='z'?'fix':'',it[3]==='s'?'rest':'',done?'isdone':'',cur?'cur':''].join(' ');
     const acts=ck?`<div class="acts"><button class="go" data-go="${i}" aria-label="${esc(it[2])} 스톱워치 시작">${PLAY}</button><button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
     const bk=ck?juhaBook(it[2],st.mode):null,lu=bk?lecUrl(bk):'';
-    const lec=lu?`<a class="how lec" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 열기">강의 ▶</a>`:'';
-    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><span class="ic" aria-hidden="true">${iconFor(it[2])}</span><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}${lec}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}</div>${acts}</li>`;
+    const lec=lu?`<a class="lec lecbig" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기"><b aria-hidden="true">▶</b>강의 보기</a>`:(ck&&it[3]!=='z'&&it[3]!=='s'?'<span class="nolec">강의 없음 · 직접 해요</span>':'');
+    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><span class="ic" aria-hidden="true">${iconFor(it[2])}</span><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}${lec}</div>${acts}</li>`;
   }).join('')}
   const r=st.reviews[tk()];
   $('finishbox').innerHTML=isToday&&its.some(checkable)?`<button class="btn wide finish" id="finish">${r&&r.open?'돌아보기 보러 가기':'오늘 마무리'}</button>`:'';
@@ -1202,7 +1211,7 @@ function jhRead(k,d,ro){const wd=d.getDay(),done=!!jhDay(k).read,wkend=wd===0||w
   return `<div class="jh-read${done?' done':''}"><div class="ic" aria-hidden="true">📚</div><div class="tx"><div class="big">밤 8:30 가족 책 읽기</div><div class="small">${wkend?'주말엔 읽고 싶으면 읽어요':'엄마·아빠랑 같이 책 읽는 시간'}</div></div>
     <div class="wide">${done?'<span class="jok">✓ 책 다 읽었어!</span><button class="jundo" data-jread="0">되돌리기</button>':'<button class="jdone" data-jread="1">📚 책 다 읽었어!</button>'}</div></div>`}
 // 미리 보기에서도 강의는 열 수 있게(체크는 그날만)
-const jlec=r=>{const u=r&&r[3]?lecUrl(bookOf(r[3]),r[4]):'';return u?`<a class="jlec wide" href="${esc(u)}" target="_blank" rel="noopener">▶ 강의 보기</a>`:''};
+const jlec=r=>{const u=r&&r[3]?lecUrl(bookOf(r[3]),r[4]):'';return u?`<a class="jlec" href="${esc(u)}" target="_blank" rel="noopener" aria-label="강의 보기"><b aria-hidden="true">▶</b><span>강의 보기</span></a>`:'<span class="jlec none"><span>강의 없음</span><span>직접 해요</span></span>'};
 function jhRenderToday(box){
   const td=now(),tkk=dkey(td);if(jrun&&jrun.k!==tkk){jrun=null;jrunSave()}
   if(jhV===tkk)jhV='';
@@ -1226,7 +1235,7 @@ function jhRenderToday(box){
       body=`<div class="wide"><div class="jbar${run&&!left?' end':''}" role="progressbar" aria-label="남은 시간" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(frac*100)}"><i id="jbar-i" style="width:${(frac*100).toFixed(1)}%"></i></div>
         <div class="jhint" id="jhint">${run?(left?'남은 시간 '+Math.ceil(left/60000)+'분':'시간 다 됐어! 다 했으면 초록 버튼'):(url?'강의 보기를 누르면 강의가 열려':'시작을 누르고 해 봐')}</div>
         <div class="jbtns">${url?`<a class="jgo" href="${esc(url)}" target="_blank" rel="noopener" data-jgo="${id}">▶ 강의 보기</a>`:`<button class="jgo" data-jgo="${id}">▶ 시작</button>`}<button class="jdone" data-jdone="${id}">✓ 다 했어!</button></div></div>`}
-    return `<li class="jh-step ${done?'done':(isCur?'cur':'later')}"><div class="ic" aria-hidden="true">${ic}</div><div class="tx"><div class="big">${big}</div><div class="small">${min}분 · ${esc(r[2])}</div></div>${body}</li>`}).join('')+'</ol>';
+    return `<li class="jh-step ${done?'done':(isCur?'cur':'later')}"><div class="ic" aria-hidden="true">${ic}</div><div class="tx"><div class="big">${big}</div><div class="small">${min}분 · ${esc(r[2])}</div></div>${isCur&&url?'':jlec(r)}${body}</li>`}).join('')+'</ol>';
   if(cur<0)h+=`<div class="jh-rest"><div class="jua">오늘 공부 끝! ⚾⚾⚾</div><p class="sub" style="margin:6px 0 0">책은 밤 8:30 가족 독서 시간에 읽어요</p></div>`;
   h+=jhRead(k,d);
   h+=`<div class="jh-foot"><button class="sbtn" id="jh-snd" aria-pressed="${jsnd}">${jsnd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>`;
