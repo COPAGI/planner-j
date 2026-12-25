@@ -181,6 +181,7 @@ body[data-who=juho] .wrap{padding-bottom:calc(var(--tabh) + 34px + env(safe-area
 <button class="whob" id="whob" type="button"><span id="whot">💃 주하 공부 중</span><span class="sw">다른 사람 고르기</span></button>
 <div class="next" id="next" aria-live="polite"></div>
 <div class="fambar" id="fambar" aria-live="polite"></div>
+<section class="hero" id="hero" aria-label="오늘의 인사"></section>
 <section id="jh-app" aria-label="주호 공부 시간" hidden></section>
 
 <style>
@@ -588,6 +589,112 @@ body[data-who=juho] .wrap{padding-bottom:calc(var(--tabh) + 34px + env(safe-area
   </div>
 </div>
 
+<style id="tab-css">
+/* ===== 태블릿 스티커북 (700px 이상에서만) ===== */
+.hero{display:none}
+.row .ic{display:none}
+.fly{position:fixed;z-index:60;font-size:34px;line-height:1;pointer-events:none;margin:-17px 0 0 -17px;transition:transform .75s cubic-bezier(.35,-.2,.4,1),opacity .75s}
+.confetti{position:fixed;inset:0;z-index:59;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-30px;width:12px;height:18px;border-radius:3px;animation:cfall 1.9s ease-in forwards}
+@keyframes cfall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-22px) rotate(-8deg)}50%{transform:translateY(0) rotate(0)}70%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes swing{0%,100%{transform:rotate(0)}40%{transform:rotate(-38deg)}60%{transform:rotate(25deg)}}
+@keyframes popin{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1)}}
+@media(min-width:700px){
+  body[data-who=juha]{background:radial-gradient(circle,light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12)) 0 2px,transparent 3px) 0 0/86px 86px,radial-gradient(circle,light-dark(rgba(255,214,102,.7),rgba(255,214,102,.18)) 0 2px,transparent 3px) 40px 50px/120px 120px,linear-gradient(160deg,light-dark(#ffd1e4,#2b1624),light-dark(#e7d5ff,#241935));background-attachment:fixed}
+  body.jh-skin[data-who=juho]{background:repeating-linear-gradient(90deg,transparent 0 70px,light-dark(rgba(255,255,255,.08),rgba(255,255,255,.03)) 70px 140px),linear-gradient(180deg,light-dark(#58aef8,#0d1d33) 0,light-dark(#bfe4ff,#183354) 280px,light-dark(#2f6fc0,#14304f) 280px 310px,light-dark(#7cc864,#1d3a25) 310px,light-dark(#59a948,#152c1c) 100%);background-attachment:fixed}
+  body[data-who=parent]{background:linear-gradient(90deg,transparent 54px,light-dark(#f6a9c0,#6b3550) 54px 56px,transparent 56px),repeating-linear-gradient(180deg,transparent 0 33px,light-dark(#d6e6f8,#3b2a3c) 33px 34px),light-dark(#fffaf3,#26151f)}
+  .card{position:relative;border-radius:28px;box-shadow:0 5px 0 var(--line),0 12px 26px rgba(70,30,60,.10)}
+  .card::before{content:"";position:absolute;top:-10px;left:50%;width:92px;height:22px;margin-left:-46px;background:color-mix(in srgb,var(--sun) 55%,transparent);transform:rotate(-3deg);border-radius:3px;pointer-events:none}
+  .col>.card:nth-child(even)::before{background:color-mix(in srgb,var(--mint) 45%,transparent);transform:rotate(3deg);left:28%}
+  .top{background:linear-gradient(120deg,var(--pink),light-dark(#b97cff,#8d5bd6))}
+  body.jh-skin[data-who=juho] .top{background:linear-gradient(120deg,light-dark(#1f6fe0,#2a5fae),light-dark(#3d9bff,#3b7ad0))}
+  /* 캐릭터 인사 칸 */
+  body[data-who=juha] .hero,body.jh-skin[data-who=juho] .hero{display:grid}
+  .hero{grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:10px 16px;margin-top:14px;padding:8px 16px 8px 8px;border-radius:30px;background:color-mix(in srgb,var(--paper) 72%,transparent);box-shadow:0 4px 0 var(--line)}
+  .hb-pal{width:140px;height:140px}
+  .hb-pal svg{width:100%;height:100%;display:block;overflow:visible}
+  .hb-bub{position:relative;display:inline-block;max-width:100%;background:var(--paper);border:3px solid var(--pink);border-radius:24px;padding:10px 18px}
+  .hb-bub::before{content:"";position:absolute;left:-15px;top:50%;margin-top:-10px;border-style:solid;border-width:10px 15px 10px 0;border-color:transparent var(--pink) transparent transparent}
+  .hb-bub b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:30px;line-height:1.15;color:var(--pinkink)}
+  .hb-bub span{font-size:18px}
+  .hb-prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-family:Jua,sans-serif;font-size:20px}
+  .hb-prog .hbar{flex:1;max-width:280px;height:16px;border-radius:999px;background:var(--gray);overflow:hidden}
+  .hb-prog .hbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),light-dark(#a77bff,#b892ff));transition:width .5s}
+  .hb-balls{display:flex;gap:10px;margin-top:10px;font-size:34px;line-height:1}
+  .hb-balls i{font-style:normal;filter:grayscale(1);opacity:.35}
+  .hb-balls i.on{filter:none;opacity:1}
+  .hb-anim{align-self:start;border:2px solid var(--line);background:var(--paper);color:var(--soft);border-radius:999px;min-height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
+  body.anim .hb-pal svg{animation:bob 2.6s ease-in-out infinite}
+  body.anim .hb-pal.hop svg{animation:hop .9s ease-in-out}
+  body.anim .hb-pal.hop .bat{animation:swing .9s ease-in-out}
+  .bat{transform-origin:150px 128px}
+  .pop{animation:popin .6s ease-out}
+  /* 주하 할 일 = 스티커 카드 */
+  .list .row{--c:light-dark(#ffd3e4,#5b2944);position:relative;border-top:0;margin:0 0 10px;padding:12px 10px 12px 6px;border-radius:20px;background:color-mix(in srgb,var(--c) 62%,var(--paper));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 85%,var(--ink) 15%)}
+  .list .row:nth-child(5n+2){--c:light-dark(#e5d4ff,#43305f)}
+  .list .row:nth-child(5n+3){--c:light-dark(#cfe5ff,#253f5e)}
+  .list .row:nth-child(5n+4){--c:light-dark(#cbeedb,#1f4636)}
+  .list .row:nth-child(5n){--c:light-dark(#ffe1bf,#5a3d1e)}
+  .list .row.fix,.list .row.rest{--c:var(--gray);box-shadow:none}
+  .list .row.cur{outline:3px solid var(--sun);outline-offset:-1px}
+  .list .row .ic{display:grid;float:left;width:50px;height:50px;margin:0 12px 0 0;border-radius:50%;place-items:center;font-size:26px;line-height:1;background:var(--paper);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 80%,var(--ink) 20%)}
+  .list .nm{font-size:20px}
+  .list .t{font-size:22px}
+  .list .chk{width:58px;height:58px;border-width:4px;border-color:color-mix(in srgb,var(--c) 55%,var(--ink) 45%);background:var(--paper)}
+  .list .chk[aria-pressed=true]{background:var(--mint);border-color:var(--mint)}
+  .list .go{width:52px;height:52px;background:var(--paper)}
+  .list .row.isdone::after{content:"⭐";position:absolute;left:-8px;top:-12px;font-size:28px;transform:rotate(-14deg)}
+  /* 별 판 */
+  .stk .cell{border-width:3px;background:color-mix(in srgb,var(--c,#ffd3e4) 45%,var(--paper))}
+  .stk .cell:nth-child(1){--c:light-dark(#ffd3e4,#5b2944)}.stk .cell:nth-child(2){--c:light-dark(#e5d4ff,#43305f)}.stk .cell:nth-child(3){--c:light-dark(#cfe5ff,#253f5e)}.stk .cell:nth-child(4){--c:light-dark(#cbeedb,#1f4636)}
+  .stk .cell:not(.on)::after{content:"☆";font-size:44px;color:color-mix(in srgb,var(--c) 40%,var(--soft))}
+  .sw{background:linear-gradient(170deg,var(--paper),color-mix(in srgb,var(--pink) 14%,var(--paper)))}
+  .tabs{border-radius:24px 24px 0 0}
+  /* 주호 */
+  body.jh-skin[data-who=juho] #jh-app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  body.jh-skin[data-who=juho] #jh-app>*{grid-column:1/-1;margin-top:0}
+  body.jh-skin[data-who=juho] #jh-app>.jh-week,body.jh-skin[data-who=juho] #jh-app>.jh-read{grid-column:auto;order:5;align-self:stretch}
+  body.jh-skin[data-who=juho] #jh-app>.jh-foot{order:6}
+  body.jh-skin[data-who=juho] #jh-app>.jh-nav{margin-bottom:0}
+  body.jh-skin[data-who=juho] .jh-steps{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin:0}
+  body.jh-skin[data-who=juho] .jh-step{--c:#f28a1e;position:relative;grid-template-columns:64px minmax(0,1fr);align-content:start;border:0;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000)}
+  body.jh-skin[data-who=juho] .jh-step:nth-child(2){--c:#a64fd6}
+  body.jh-skin[data-who=juho] .jh-step:nth-child(3){--c:#22a45e}
+  body.jh-skin[data-who=juho] .jh-step .ic{width:64px;height:64px;font-size:36px;border-radius:20px;background:rgba(255,255,255,.92);color:#2a2a2a}
+  body.jh-skin[data-who=juho] .jh-step .big{font-size:30px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+  body.jh-skin[data-who=juho] .jh-step .small{color:rgba(255,255,255,.95)}
+  body.jh-skin[data-who=juho] .jh-step.later{opacity:.72}
+  body.jh-skin[data-who=juho] .jh-step.later .big{font-size:28px}
+  body.jh-skin[data-who=juho] .jh-step.cur{box-shadow:0 0 0 5px var(--sun),0 6px 0 color-mix(in srgb,var(--c) 70%,#000)}
+  body.jh-skin[data-who=juho] .jh-step.done::after{content:"⚾";position:absolute;right:12px;top:10px;font-size:40px;transform:rotate(-12deg)}
+  body.jh-skin[data-who=juho] .jh-step .jhint,body.jh-skin[data-who=juho] .jh-step .rec,body.jh-skin[data-who=juho] .jh-step .jok{color:#fff}
+  body.jh-skin[data-who=juho] .jh-step .jbar{background:rgba(255,255,255,.35)}
+  body.jh-skin[data-who=juho] .jh-step .jbar i{background:#fff}
+  body.jh-skin[data-who=juho] .jh-step .jbtns{grid-template-columns:1fr}
+  body.jh-skin[data-who=juho] .jh-step .jbtns button{min-height:64px;font-size:23px}
+  body.jh-skin[data-who=juho] .jh-step .jgo{background:#fff;color:var(--c)}
+  body.jh-skin[data-who=juho] .jh-step .jdone{background:color-mix(in srgb,var(--mint) 85%,#000);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+  body.jh-skin[data-who=juho] .jh-step .jundo{border-color:rgba(255,255,255,.7);color:#fff}
+  body.jh-skin[data-who=juho] .jh-week{display:grid;align-content:start;gap:10px;padding:16px;background:light-dark(#f4f9ff,#1d2c3c)}
+  body.jh-skin[data-who=juho] .jh-week .jh-days{justify-content:space-between}
+  body.jh-skin[data-who=juho] .jh-days .dy{border-radius:18px;padding:8px 6px;min-width:64px;background:light-dark(#e3efff,#24384f)}
+  body.jh-skin[data-who=juho] .jh-days .dy:nth-child(2){background:light-dark(#dff4e6,#203d2c)}
+  body.jh-skin[data-who=juho] .jh-days .dy:nth-child(3){background:light-dark(#fff3d6,#3d3420)}
+  body.jh-skin[data-who=juho] .jh-days .dy:nth-child(4){background:light-dark(#ffe1e6,#45242b)}
+  body.jh-skin[data-who=juho] .jh-days .dy b{width:52px;height:52px;font-size:34px}
+  body.jh-skin[data-who=juho] .jh-read{background:radial-gradient(circle at 85% 20%,#ffe9a8 0 14px,transparent 15px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px) 0 0/44px 44px,linear-gradient(160deg,#1d2b66,#33479a);color:#fff;align-content:start}
+  body.jh-skin[data-who=juho] .jh-read .small,body.jh-skin[data-who=juho] .jh-read .sub{color:rgba(255,255,255,.85)}
+  body.jh-skin[data-who=juho] .jh-read .ic{background:rgba(255,255,255,.92)}
+  body.jh-skin[data-who=juho] .jh-card,body.jh-skin[data-who=juho] .jh-rest{border-radius:28px;box-shadow:0 5px 0 var(--line),0 12px 26px rgba(20,40,80,.12)}
+  .jtabs{border-radius:24px 24px 0 0}
+}
+@media(min-width:700px) and (max-width:860px){
+  body.jh-skin[data-who=juho] .jh-steps{grid-template-columns:1fr}
+  body.jh-skin[data-who=juho] .jh-step .jbtns{grid-template-columns:1fr 1fr}
+}
+</style>
 <script>
 {
 // 테스트용: 주소 끝에 #now=2026-12-07T16:00 을 붙이면 그 시각인 것처럼 동작한다
@@ -811,7 +918,7 @@ function renderList(){
     const acts=ck?`<div class="acts"><button class="go" data-go="${i}" aria-label="${esc(it[2])} 스톱워치 시작">${PLAY}</button><button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
     const bk=ck?juhaBook(it[2],st.mode):null,lu=bk?lecUrl(bk):'';
     const lec=lu?`<a class="how lec" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 열기">강의 ▶</a>`:'';
-    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}${lec}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}</div>${acts}</li>`;
+    return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><span class="ic" aria-hidden="true">${iconFor(it[2])}</span><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}${lec}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}</div>${acts}</li>`;
   }).join('')}
   const r=st.reviews[tk()];
   $('finishbox').innerHTML=isToday&&its.some(checkable)?`<button class="btn wide finish" id="finish">${r&&r.open?'돌아보기 보러 가기':'오늘 마무리'}</button>`:'';
@@ -843,6 +950,7 @@ function renderStickers(){
   const got=[1,2,3,4].filter(coreDone).length;
   $('msg').textContent=got===4?'별 4개 완성! 보상 받을 시간이야 ♪':got?'별 '+got+'개! 앞으로 '+(4-got)+'개 더':'';
   $('streak').textContent=$('streak2').textContent=got?'⭐ 이번 주 별 '+got+'/4':'이번 주 첫 별을 모아 보자!';
+  renderHero();
 }
 
 // 돌아보기
@@ -948,6 +1056,8 @@ function renderJuho(){const el=$('juho-list');if(!el)return;const d=dateOf(view)
 // ===== 누가 쓰는지 (이 기기에만 기억) =====
 const WK='juha-planner-who';
 let who='';try{who=localStorage.getItem(WK)||''}catch(e){}
+// 미리 보기용: 주소 끝 #who=juha 면 저장 없이 그 화면으로 연다
+{const m=location.hash.match(/who=(juha|juho|parent)/);if(m)who=m[1]}
 if(!['juha','juho','parent'].includes(who))who='';
 function applyWho(){document.body.dataset.who=who||'juha';
   $('h1').textContent=who==='juho'?'주호의 공부 시간':(who==='parent'?'주하 주호 플래너':'주하의 공부 플래너');
@@ -1057,10 +1167,10 @@ function jhRecHtml(){const td=now(),tkk=dkey(td);if(!jhCalM)jhCalM=tkk.slice(0,7
     <p class="sub" style="margin:10px 0 0">엄마·아빠 폰이랑 같이 보려면 '다른 사람 고르기'에서 엄마·아빠를 골라 가족 코드로 연결해요.</p></div>`}
 function renderJh(){const box=$('jh-app');if(who!=='juho'){box.innerHTML='';return}
   if(jhTab==='today')jhRenderToday(box);else box.innerHTML=jhTab==='tm'?jhTimerHtml():(jhTab==='hr'?jhHomerunHtml():jhRecHtml());
-  box.insertAdjacentHTML('beforeend','<nav class="jtabs" aria-label="주호 화면 고르기">'+JTABS.map(t=>`<button type="button" data-jtab="${t[0]}" aria-current="${jhTab===t[0]?'page':'false'}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</nav>')}
+  box.insertAdjacentHTML('beforeend','<nav class="jtabs" aria-label="주호 화면 고르기">'+JTABS.map(t=>`<button type="button" data-jtab="${t[0]}" aria-current="${jhTab===t[0]?'page':'false'}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</nav>');renderHero()}
 $('jh-app').addEventListener('change',e=>{if(e.target.id==='jh-date'&&/^\d{4}-\d\d-\d\d$/.test(e.target.value)){jhV=e.target.value===tk()?'':e.target.value;renderJh()}});
 function tickJt(){if(who!=='juho'||jhTab!=='tm'||!jt.run)return;const left=jtLeft(),n=$('jt-num'),i=$('jt-i');if(!n)return;n.textContent=jmmss(left);if(i)i.style.width=(left/(jt.min*60000)*100).toFixed(1)+'%';
-  if(!left){jt.run=false;jt.left=0;jtSave();jbeep([[523,.15],[659,.15],[784,.3]]);renderJh()}}
+  if(!left){jt.run=false;jt.left=0;jtSave();jbeep([[523,.15],[659,.15],[784,.3]]);renderJh();cheerBuddy('시간 끝! 잘했어!')}}
 function tickJh(){tickJt();if(who!=='juho'||!jrun)return;const i=$('jbar-i'),t=$('jhint');if(!i)return;const left=jhLeft();
   i.style.width=(left/(jrun.min*60000)*100).toFixed(1)+'%';if(t)t.textContent=left?'남은 시간 '+Math.ceil(left/60000)+'분':'시간 다 됐어! 다 했으면 초록 버튼';
   if(!left&&!jrun.rang){jrun.rang=true;jrunSave();i.parentNode.classList.add('end');jbeep([[660,.18],[880,.3]])}}
@@ -1083,7 +1193,8 @@ $('jh-app').addEventListener('click',e=>{
     if(url){try{window.open(url,'_blank','noopener')}catch(x){}}
     renderJh();return}
   const dn=e.target.closest('[data-jdone]');
-  if(dn){const id=dn.dataset.jdone;st.jh[k]=Object.assign({},st.jh[k]||{},{[id]:1});jrun=null;jrunSave();save();
+  if(dn){const id=dn.dataset.jdone,pt=fromPt(e,dn);st.jh[k]=Object.assign({},st.jh[k]||{},{[id]:1});jrun=null;jrunSave();save();
+    if(JH_SKIN)setTimeout(()=>{fly(pt[0],pt[1],'⚾',$('jh-app').querySelector(`[data-jview="${k}"] b`));hop();if(jhAll(k))setTimeout(confetti,500)},40);
     if(jhAll(k)){jbeep([[523,.15],[659,.15],[784,.15],[1047,.4]]);jcel('⚾ 홈런 3개!<small>오늘 공부 끝! 이번 주 홈런 '+jhWeek()+'/4</small>')}
     else{jbeep([[784,.12],[1047,.25]]);jcel('⚾ 홈런!<small>다음 것도 해 볼까?</small>')}
     renderJh();renderJuho();setTimeout(()=>{const b=$('jh-app').querySelector('.jgo');if(b)b.focus()},30);return}
@@ -1094,7 +1205,66 @@ $('jh-app').addEventListener('click',e=>{
     if(Object.keys(o).length)st.jh[k]=o;else delete st.jh[k];save();renderJh();renderJuho();return}
   if(e.target.closest('#jh-snd')){jsnd=!jsnd;try{localStorage.setItem(JSK,jsnd?'on':'off')}catch(x){}renderJh()}
 });
-function renderAll(){applyWho();renderDays();renderPlan();renderList();renderJuho();renderJh();renderNext();renderStickers();renderReview();renderCal();renderNotes();
+const SV_JUHA=`<svg viewBox="0 0 200 200" role="img" aria-hidden="true"><ellipse cx="100" cy="192" rx="52" ry="7" fill="#000" opacity=".12"/>
+<path d="M52 70c-26 10-30 62-12 86 6-20 10-40 22-56zM148 70c26 10 30 62 12 86-6-20-10-40-22-56z" fill="#f6c6e6"/><path d="M50 84c-14 16-14 44-6 60M150 84c14 16 14 44 6 60" stroke="#e7a3d3" stroke-width="3" fill="none"/>
+<path d="M78 150h44l16 34H62z" fill="#ff7fb2"/><path d="M62 184c10-8 66-8 76 0" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+<rect x="82" y="134" width="36" height="22" rx="8" fill="#ff9cc6"/><path d="M90 140l10 8 10-8-10 8z" stroke="#b46bff" stroke-width="5" stroke-linejoin="round"/><path d="M100 139l2 4 4 .5-3 3 .8 4.5-3.8-2-3.8 2 .8-4.5-3-3 4-.5z" fill="#ffd84d"/>
+<path d="M82 142c-14-6-22-20-26-34" stroke="#ffe0cf" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M118 142c14-6 22-20 26-34" stroke="#ffe0cf" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="56" cy="104" r="7" fill="#ffe0cf"/><circle cx="144" cy="104" r="7" fill="#ffe0cf"/>
+<rect x="84" y="178" width="11" height="12" rx="4" fill="#ffe0cf"/><rect x="105" y="178" width="11" height="12" rx="4" fill="#ffe0cf"/><path d="M80 190h18M102 190h18" stroke="#ff5c93" stroke-width="7" stroke-linecap="round"/>
+<circle cx="100" cy="88" r="44" fill="#ffe7d9"/><path d="M56 86c0-34 22-50 44-50s44 16 44 50c-10-14-22-22-30-24-6 8-24 14-40 12-8 2-14 6-18 12z" fill="#f9cdea"/><path d="M70 60c10 4 22 4 32-2" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+<path d="M50 52l14 6-4 12-12-2zM64 58l12-12 6 10-10 10z" fill="#ff5c93"/><circle cx="64" cy="60" r="5" fill="#ffd84d"/><path d="M150 52l-14 6 4 12 12-2zM136 58l-12-12-6 10 10 10z" fill="#ff5c93"/><circle cx="136" cy="60" r="5" fill="#ffd84d"/>
+<ellipse cx="84" cy="94" rx="8" ry="10" fill="#6b3fa0"/><ellipse cx="116" cy="94" rx="8" ry="10" fill="#6b3fa0"/><circle cx="86" cy="90" r="3" fill="#fff"/><circle cx="118" cy="90" r="3" fill="#fff"/><circle cx="82" cy="98" r="1.6" fill="#fff"/><circle cx="114" cy="98" r="1.6" fill="#fff"/>
+<ellipse cx="74" cy="108" rx="7" ry="4" fill="#ff9cbc" opacity=".7"/><ellipse cx="126" cy="108" rx="7" ry="4" fill="#ff9cbc" opacity=".7"/><path d="M92 110c4 6 12 6 16 0" fill="#e24b7d"/>
+<g fill="#ffd84d"><path d="M28 40l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z"/><path d="M174 120l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z"/></g><path d="M166 36v18a5 5 0 1 1-3-4.6V36z" fill="#b46bff"/></svg>`;
+const SV_JUHO=`<svg viewBox="0 0 200 200" role="img" aria-hidden="true"><ellipse cx="96" cy="192" rx="50" ry="7" fill="#000" opacity=".12"/>
+<path d="M58 150c-22 4-34 18-40 30 16-2 30-8 42-18z" fill="#45b36b"/><path d="M30 168l6-6 4 8zM44 160l6-7 3 9z" fill="#2f8f50"/>
+<rect x="64" y="118" width="64" height="60" rx="26" fill="#f4f7ff"/><path d="M96 120v56" stroke="#2f6fe0" stroke-width="3" stroke-dasharray="4 4"/><path d="M96 132l4 8 9 1-6.5 6 1.6 9-8.1-4.3-8.1 4.3 1.6-9-6.5-6 9-1z" fill="#2f6fe0"/><rect x="64" y="160" width="64" height="8" fill="#2f6fe0"/>
+<rect x="70" y="174" width="20" height="16" rx="7" fill="#45b36b"/><rect x="102" y="174" width="20" height="16" rx="7" fill="#45b36b"/>
+<circle cx="56" cy="128" r="11" fill="#45b36b"/><path d="M48 120l-4-6M54 117l-1-7M60 118l3-6" stroke="#2f8f50" stroke-width="3" stroke-linecap="round"/>
+<g class="bat"><rect x="140" y="40" width="12" height="96" rx="6" transform="rotate(28 146 88)" fill="#d9964a"/><rect x="140" y="40" width="12" height="20" rx="6" transform="rotate(28 146 88)" fill="#c27a33"/><circle cx="140" cy="128" r="11" fill="#45b36b"/></g>
+<path d="M44 84c0-34 24-52 54-52s54 18 54 50c0 30-24 46-54 46S44 114 44 84z" fill="#56c47a"/><path d="M60 46l6-12 8 10zM80 36l8-12 8 12z" fill="#2f8f50"/>
+<path d="M48 72c4-30 28-44 52-44s48 14 52 40c-30-8-74-8-104 4z" fill="#2f6fe0"/><path d="M140 66c12 0 24 4 30 10-12 4-24 4-34 2z" fill="#1d55b8"/><path d="M100 40l4 8 9 1-6.5 6 1.6 9-8.1-4.3-8.1 4.3 1.6-9-6.5-6 9-1z" fill="#fff"/>
+<ellipse cx="80" cy="88" rx="11" ry="12" fill="#fff"/><ellipse cx="118" cy="88" rx="11" ry="12" fill="#fff"/><circle cx="82" cy="90" r="6" fill="#1f2a44"/><circle cx="120" cy="90" r="6" fill="#1f2a44"/><circle cx="84" cy="87" r="2" fill="#fff"/><circle cx="122" cy="87" r="2" fill="#fff"/>
+<ellipse cx="66" cy="104" rx="8" ry="5" fill="#ff9c9c" opacity=".6"/><ellipse cx="134" cy="104" rx="8" ry="5" fill="#ff9c9c" opacity=".6"/>
+<path d="M80 106c8 14 32 14 40 0z" fill="#c2364f"/><path d="M86 106l4 5 4-5zM106 106l4 5 4-5z" fill="#fff"/></svg>`;
+// ===== 태블릿 스티커북: 캐릭터 인사·짧은 움직임 (700px 이상) =====
+// 주호 태블릿 겉모습: 12/25 지영님이 그리스로마신화 컨셉으로 바꾸기로 함 → 뮤즈 시안 올 때까지 꺼 둠(폰 화면 그대로)
+const JH_SKIN=false;
+const AK='planner-anim';let animOn=true;try{animOn=localStorage.getItem(AK)!=='0'}catch(e){}
+const isTab=()=>matchMedia('(min-width:700px)').matches;
+const canAnim=()=>animOn&&isTab()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function syncAnim(){document.body.classList.toggle('anim',canAnim());document.body.classList.toggle('jh-skin',JH_SKIN)}
+const ICONS=[[/만점왕|수학/,'🏆'],[/독해/,'📖'],[/펀리딩|책/,'📚'],[/단어|펭톡|영어|EBSe/,'🔤'],[/한국사/,'🏯'],[/국어|눈높이/,'✏️'],[/사회/,'🌏'],[/과학/,'🔬'],[/에어로빅|댄스/,'💃'],[/점심|간식/,'🍙'],[/쉬기|쉬는/,'🛋️'],[/이동/,'🚶']];
+const iconFor=n=>{for(const[r,c]of ICONS)if(r.test(n))return c;return '⭐'};
+function renderHero(){const h=$('hero');if(!h)return;const w=who||'juha';
+  if(w==='parent'||(w==='juho'&&!JH_SKIN)){h.innerHTML='';return}
+  let say,sub,prog='';
+  if(w==='juho'){const td=now(),p=juhoPlan(td),dn=jhDay(dkey(td));
+    if(!p.rows||p.pre){say='안녕, 주호야!';sub=p.pre?'12월 28일부터 같이 공부해!':'오늘은 쉬는 날! 신나게 놀자 ⚾'}
+    else{const n=JSTEP.filter(s=>dn[s[0]]).length;say=n>=JSTEP.length?'오늘 홈런! 최고야!':'안녕, 주호야!';
+      sub=n>=JSTEP.length?'책은 밤 8:30에 같이 읽자':(n?'벌써 '+n+'개! 하나씩 가 보자':'오늘도 홈런 치러 가자!');
+      prog=`<div class="hb-balls" aria-label="오늘 공부 ${n}/${JSTEP.length}">${JSTEP.map(s=>`<i class="${dn[s[0]]?'on':''}" aria-hidden="true">⚾</i>`).join('')}</div>`}}
+  else{const [n,t]=countsOn(now());
+    if(!t){say='안녕 주하야! ♡';sub='오늘은 쉬는 날! 신나게 춤추자 ♪'}
+    else{say=n>=t?'오늘 다 했어! ♡':'안녕 주하야! ♡';sub=n>=t?'작은 걸음도 정말 멋져!':(n?'벌써 '+n+'개! 같이 계속 가 보자':'오늘 할 일, 같이 해 보자!');
+      prog=`<div class="hb-prog"><span>오늘 할 일 ${n}/${t}</span><div class="hbar" role="progressbar" aria-label="오늘 할 일" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${n}"><i style="width:${Math.round(n/t*100)}%"></i></div></div>`}}
+  h.innerHTML=`<div class="hb-pal" id="buddy" aria-hidden="true">${w==='juho'?SV_JUHO:SV_JUHA}</div><div class="hb-talk"><div class="hb-bub"><b id="hb-say">${say}</b><span>${sub}</span></div>${prog}</div><button type="button" class="hb-anim" id="anim-t">${animOn?'움직임 끄기':'움직임 켜기'}</button>`}
+function hop(){if(!canAnim())return;const b=$('buddy');if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>b.classList.remove('hop'),950)}
+function fly(x,y,ch,tgt){if(!canAnim())return;
+  if(!tgt||!tgt.getBoundingClientRect().width)tgt=$('buddy');
+  const s=document.createElement('span');s.className='fly';s.textContent=ch;s.setAttribute('aria-hidden','true');s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);void s.offsetWidth;
+  const r=tgt?tgt.getBoundingClientRect():{left:innerWidth/2,top:40,width:0,height:0};
+  s.style.transform=`translate(${r.left+r.width/2-x}px,${r.top+r.height/2-y}px) scale(1.5)`;s.style.opacity='.3';
+  setTimeout(()=>{s.remove();if(tgt){tgt.classList.remove('pop');void tgt.offsetWidth;tgt.classList.add('pop');setTimeout(()=>tgt.classList.remove('pop'),650)}},780)}
+function confetti(){if(!canAnim())return;const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+  const col=['#ff5c93','#b97cff','#ffd84d','#4cc38a','#3d9bff','#ff9a3c'];
+  c.innerHTML=Array.from({length:30},(_,i)=>`<i style="left:${Math.random()*100}%;background:${col[i%6]};animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`).join('');
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+function fromPt(e,el){if(e&&e.clientX)return [e.clientX,e.clientY];const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};return [r.left+r.width/2,r.top+r.height/2]}
+function cheerBuddy(t){hop();const s=$('hb-say');if(s&&isTab())s.textContent=t}
+$('hero').addEventListener('click',e=>{if(e.target.closest('#anim-t')){animOn=!animOn;try{localStorage.setItem(AK,animOn?'1':'0')}catch(x){}syncAnim();renderHero();const b=$('anim-t');if(b)b.focus()}});
+matchMedia('(min-width:700px)').addEventListener?.('change',()=>{syncAnim();renderHero()});
+function renderAll(){applyWho();syncAnim();renderDays();renderPlan();renderList();renderJuho();renderJh();renderNext();renderStickers();renderReview();renderCal();renderNotes();
   $('m-dec').setAttribute('aria-pressed',st.mode==='dec');$('m-vac').setAttribute('aria-pressed',st.mode==='vac');
   $('englv').querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',b.dataset.lv===st.mode));}
 
@@ -1117,7 +1287,7 @@ function drawSW(){
   $('arc').setAttribute('stroke-dashoffset',L*(1-frac));
   $('arc').setAttribute('stroke',g&&ms>=g?'var(--mint)':'var(--pink)');
   $('swgoal').textContent=g?'목표 '+sw.goal+'분'+(ms<g?' · '+Math.ceil((g-ms)/60000)+'분 남음':''):'목표 없음';
-  if(g&&ms>=g&&!cheered){cheered=true;$('cheer').textContent='목표 시간 달성! 잘했어 ★'}
+  if(g&&ms>=g&&!cheered){cheered=true;$('cheer').textContent='목표 시간 달성! 잘했어 ★';cheerBuddy('목표 시간 달성! ★')}
 }
 function renderGoals(){$('goals').innerHTML=GOALS.map(([v,t])=>`<button data-g="${v}" aria-pressed="${sw.goal===v}">${t}</button>`).join('')}
 function renderLaps(){$('laps').innerHTML=sw.laps.map((l,i)=>`<li><span>${i+1}. ${esc(l[0]||'기록')}</span><span>${mmss(l[1])}</span></li>`).join('')}
@@ -1139,9 +1309,11 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]'),g=e.target.closest('[data-go]');
   const d=dateOf(view),k=dkey(d);
-  if(c){const it=itemsOn(d)[+c.dataset.ck],i=ik(it);st.checks[k]=st.checks[k]||{};if(st.checks[k][i])delete st.checks[k][i];else st.checks[k][i]=true;
+  if(c){const it=itemsOn(d)[+c.dataset.ck],i=ik(it),pt=fromPt(e,c);st.checks[k]=st.checks[k]||{};if(st.checks[k][i])delete st.checks[k][i];else st.checks[k][i]=true;
+    const on=!!st.checks[k][i];
     snap(d);save();renderList();renderNext();renderStickers();renderReview();renderCal();
-    const nb=$('list').querySelector(`[data-ck="${c.dataset.ck}"]`);if(nb)nb.focus()}
+    const nb=$('list').querySelector(`[data-ck="${c.dataset.ck}"]`);if(nb)nb.focus();
+    if(on){const tg=view>=1&&view<=4?$('stk').children[view-1]:null;fly(pt[0],pt[1],'⭐',tg);hop();const[n,t]=countsOn(d);if(t&&n>=t)setTimeout(confetti,500)}}
   if(g)startFor(itemsOn(d)[+g.dataset.go]);
 });
 $('next').addEventListener('click',e=>{
