@@ -119,6 +119,38 @@ body[data-who=juha] #c-juho{display:none}
 .jh-days .dy.today b{border-color:var(--pink);border-style:solid}
 .jh-days .dy.off b{border-style:dotted;font-size:14px}
 .jh-sec{font-family:Jua,sans-serif;font-size:22px;margin:18px 4px 0}
+.jh-nav{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center;margin-bottom:12px;position:relative}
+.jh-nav button{min-height:52px;border:0;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 2px 0 var(--line);font-family:Jua,sans-serif;font-size:22px;cursor:pointer}
+.jh-nav .jd{font-size:21px}
+.jh-nav input{position:absolute;left:50%;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.jh-nav .jtoday{grid-column:1/-1;background:var(--pink);color:#fff;font-size:19px;min-height:46px}
+.jh-mode{text-align:center;font-family:Jua,sans-serif;font-size:19px;color:var(--pinkink);margin:-4px 0 10px}
+.jh-step .rec{grid-column:1/-1;font-family:Jua,sans-serif;font-size:19px;color:var(--soft)}
+.jh-days .dy{cursor:pointer}
+.jtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+.jtabs button{border:0;background:transparent;border-radius:16px;min-height:60px;display:grid;place-items:center;gap:0;padding:4px 0;font-family:Jua,sans-serif;font-size:16px;color:var(--soft)}
+.jtabs button span{font-size:24px;line-height:1}
+.jtabs button[aria-current=page]{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pinkink)}
+body[data-who=juho] .wrap{padding-bottom:calc(var(--tabh) + 34px + env(safe-area-inset-bottom))!important}
+.jh-card{background:var(--paper);border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.jh-card h3{font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin:0 0 8px}
+.jt-num{font-family:Jua,sans-serif;font-size:64px;text-align:center;line-height:1.1;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.jt-pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.jt-pre button,.jt-go button{border:3px solid var(--line);background:transparent;border-radius:18px;min-height:64px;font-family:Jua,sans-serif;font-size:22px;color:var(--ink)}
+.jt-pre button[aria-pressed=true]{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,transparent)}
+.jt-go{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
+.jt-go .main{background:var(--pink);border-color:var(--pink);color:#fff}
+.jh-big .jh-days .dy b{width:58px;height:58px;font-size:38px}
+.jh-big .jh-days{gap:10px;justify-content:center}
+.jh-wks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.jh-wks li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;border-top:1px dashed var(--line);padding-top:6px}
+.jh-wks li b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;letter-spacing:2px}
+.jcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px}
+.jcal .dw{text-align:center;font-size:14px;color:var(--soft)}
+.jcal button{min-height:56px;border:0;background:transparent;border-radius:12px;display:grid;grid-template-rows:auto 22px;place-items:center;padding:2px 0;font-family:Jua,sans-serif;font-size:17px;color:var(--ink)}
+.jcal button.we{color:var(--soft)}
+.jcal button.today span{outline:2px solid var(--pink);outline-offset:2px;border-radius:8px;padding:0 3px}
+.jcal button em{font-style:normal;font-size:16px;line-height:1}
 .jh-prev .jh-step{opacity:.5}
 .jh-read{background:var(--paper);border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 2px 0 var(--line);display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 14px;align-items:center}
 .jh-read .ic{width:64px;height:64px;border-radius:20px;background:var(--gray);display:grid;place-items:center;font-size:36px}
@@ -941,21 +973,36 @@ function jcel(html){const c=$('jcel');c.innerHTML='<div>'+html+'</div>';c.classL
 $('jcel').addEventListener('click',()=>$('jcel').classList.remove('show'));
 function jhLeft(){if(!jrun)return 0;return Math.max(0,jrun.min*60000-(Date.now()-jrun.at))}
 // 이번 주 월~목 홈런 판: 한 날은 ⚾, 아직 안 한 날·지난 날은 빈 동그라미(실패 표시 없음), 설 연휴는 '쉼'
-function jhBoard(k,wk){const cells=[1,2,3,4].map(w=>{const dd=dateOf(w),dk=dkey(dd),on=jhAll(dk),off=!!JH_OFF[dk];
-    return `<div class="dy${on?' on':''}${dk===k?' today':''}${off?' off':''}"><b>${on?'⚾':(off?'쉼':'')}</b>${DN[w]}</div>`}).join('');
-  return `<div class="jh-week"><div class="jh-days" aria-label="이번 주 홈런 판">${cells}</div><div>이번 주 홈런 ${wk}/4${wk>=4?' · 캐치볼 하자!':' · 4개 모으면 캐치볼!'}</div></div>`}
+// d: 보고 있는 날. 그 주 월~목을 보여 주고, 칸을 누르면 그날로 간다
+function jhBoard(d){const m=monday(d),k=dkey(d),cur=dkey(monday(now()))===dkey(m);let wk=0;
+  const cells=[1,2,3,4].map(w=>{const dd=new Date(m.getFullYear(),m.getMonth(),m.getDate()+w-1,12),dk=dkey(dd),on=jhAll(dk),off=!!JH_OFF[dk];if(on)wk++;
+    return `<button type="button" class="dy${on?' on':''}${dk===k?' today':''}${off?' off':''}" data-jview="${dk}" aria-label="${esc(dayStr(dd))}"><b>${on?'⚾':(off?'쉼':'')}</b>${DN[w]}</button>`}).join('');
+  const lab=cur?'이번 주':(m.getMonth()+1)+'월 '+m.getDate()+'일 주';
+  return `<div class="jh-week"><div class="jh-days" aria-label="${lab} 홈런 판">${cells}</div><div>${lab} 홈런 ${wk}/4${wk>=4?' · 캐치볼 하자!':' · 4개 모으면 캐치볼!'}</div></div>`}
+// 날짜 고르기 (◀ 날짜 ▶, 날짜를 누르면 달력). jhV: 보고 있는 날(없으면 오늘). 이 화면에서만 쓰고 저장하지 않는다
+let jhV='';
+function jhNav(k,tkk){const d=parseK(k);
+  return `<div class="jh-nav"><button type="button" data-jstep="-1" aria-label="하루 전">◀</button><button type="button" class="jd" id="jh-dbtn">${esc((d.getMonth()+1)+'월 '+d.getDate()+'일 '+DN[d.getDay()]+'요일')} 📅</button><button type="button" data-jstep="1" aria-label="하루 뒤">▶</button>
+    <input type="date" id="jh-date" value="${k}" aria-label="날짜 고르기" tabindex="-1">${k!==tkk?'<button type="button" class="jtoday" data-jtoday="1">오늘로 돌아가기</button>':''}</div>`}
 // 다음 공부 날 (쉬는 날 화면에 미리 보여 줌)
 function jhNext(d){const s0=dkey(d)<JH0?parseK(JH0):null;if(s0){const p=juhoPlan(s0);return p.rows?{d:s0,p}:null}
   for(let i=1;i<=10;i++){const dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12),p=juhoPlan(dd);if(p.rows&&!p.pre)return{d:dd,p}}return null}
 // 밤 8:30 가족 독서: 책 다 읽으면 누르기 (홈런과는 따로, 주말엔 하고 싶으면)
-function jhRead(k,d){const wd=d.getDay(),done=!!jhDay(k).read,wkend=wd===0||wd===5||wd===6;
+function jhRead(k,d,ro){const wd=d.getDay(),done=!!jhDay(k).read,wkend=wd===0||wd===5||wd===6;
+  if(ro)return `<div class="jh-read${done?' done':''}"><div class="ic" aria-hidden="true">📚</div><div class="tx"><div class="big">밤 8:30 가족 책 읽기</div><div class="small">${done?'✓ 책 다 읽었어!':(ro==='future'?(wkend?'주말엔 읽고 싶으면 읽어요':'엄마·아빠랑 같이 책 읽는 시간'):'책 읽기 기록 없음')}</div></div></div>`;
   return `<div class="jh-read${done?' done':''}"><div class="ic" aria-hidden="true">📚</div><div class="tx"><div class="big">밤 8:30 가족 책 읽기</div><div class="small">${wkend?'주말엔 읽고 싶으면 읽어요':'엄마·아빠랑 같이 책 읽는 시간'}</div></div>
     <div class="wide">${done?'<span class="jok">✓ 책 다 읽었어!</span><button class="jundo" data-jread="0">되돌리기</button>':'<button class="jdone" data-jread="1">📚 책 다 읽었어!</button>'}</div></div>`}
-function renderJh(){
-  const box=$('jh-app');if(who!=='juho'){box.innerHTML='';return}
-  const d=now(),k=dkey(d),p=juhoPlan(d),dn=jhDay(k),wk=jhWeek();
-  if(jrun&&jrun.k!==k){jrun=null;jrunSave()}
-  let h=jhBoard(k,wk);
+function jhRenderToday(box){
+  const td=now(),tkk=dkey(td);if(jrun&&jrun.k!==tkk){jrun=null;jrunSave()}
+  if(jhV===tkk)jhV='';
+  const k=jhV||tkk,d=jhV?parseK(jhV):td,p=juhoPlan(d),dn=jhDay(k),mode=k===tkk?'':(k>tkk?'future':'past');
+  let h=jhNav(k,tkk)+jhBoard(d);
+  if(mode&&p.rows&&!p.pre){
+    h+=`<div class="jh-mode">${mode==='future'?'이날 할 공부 미리 보기야 (체크는 그날 해!)':'이날 한 공부 기록이야'}</div>`;
+    h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const r=p.rows[i],done=!!dn[s[0]];
+      return `<li class="jh-step ${done?'done':'later'}"><div class="ic" aria-hidden="true">${s[1]}</div><div class="tx"><div class="big">${s[2]}</div><div class="small">${s[3]}분 · ${esc(r[2])}</div></div>${mode==='past'?`<div class="rec">${done?'✓ 홈런!':'기록 없음'}</div>`:''}</li>`}).join('')+'</ol>';
+    h+=jhRead(k,d,mode);box.innerHTML=h;return}
+  if(mode){const off=JH_OFF[k];h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일부터 시작해!':(off?'설 연휴라 쉬는 날이야!':'이날은 쉬는 날이야!')}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':(off?'가족이랑 즐거운 설 보내 ⚾':'금·토·일은 공부 쉬는 날 ⚾')}</p></div>`+jhRead(k,d,mode);box.innerHTML=h;return}
   if(!p.rows||p.pre){h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일 월요일부터 시작해!':'오늘은 쉬는 날이야!'}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':esc(p.msg||'')+' 신나게 놀자 ⚾'}</p></div>`;
     const nx=jhNext(d);if(nx)h+=`<h3 class="jh-sec">다음 공부 날 · ${esc(dayStr(nx.d))} 저녁 7시</h3><ol class="jh-steps jh-prev" aria-label="다음 공부 날 미리 보기">`+JSTEP.map((s,i)=>{const r=nx.p.rows[i];return `<li class="jh-step later"><div class="ic" aria-hidden="true">${s[1]}</div><div class="tx"><div class="big">${s[2]}</div><div class="small">${s[3]}분 · ${esc(r[2])}</div></div></li>`}).join('')+'</ol>';
     h+=jhRead(k,d);box.innerHTML=h;return}
@@ -973,10 +1020,61 @@ function renderJh(){
   h+=jhRead(k,d);
   h+=`<div class="jh-foot"><button class="sbtn" id="jh-snd" aria-pressed="${jsnd}">${jsnd?'🔊 소리 켬':'🔇 소리 끔'}</button></div>`;
   box.innerHTML=h}
-function tickJh(){if(who!=='juho'||!jrun)return;const i=$('jbar-i'),t=$('jhint');if(!i)return;const left=jhLeft();
+
+// ===== 주호 탭 (주하 화면처럼 오늘·타이머·홈런·기록) =====
+let jhTab='today',jhCalM='';
+const JTABS=[['today','📖','오늘'],['tm','⏱️','타이머'],['hr','⚾','홈런'],['rec','📅','기록']];
+// 타이머: 이 기기에만 둔다(JTK)
+const JTK='juho-timer';let jt={min:5,at:0,left:300000,run:false};try{const o=JSON.parse(localStorage.getItem(JTK)||'null');if(o&&o.min)jt=o}catch(e){}
+const jtSave=()=>{try{localStorage.setItem(JTK,JSON.stringify(jt))}catch(e){}};
+const jtLeft=()=>jt.run?Math.max(0,jt.left-(Date.now()-jt.at)):jt.left;
+const jmmss=ms=>{const t=Math.ceil(ms/1000);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+function jhTimerHtml(){const left=jtLeft(),frac=left/(jt.min*60000);
+  return `<div class="jh-card"><h3>⏱️ 타이머</h3><p class="sub" style="margin:0">몇 분 할지 고르고 시작을 눌러!</p>
+    <div class="jt-pre">${[5,10,25].map(m=>`<button type="button" data-jtset="${m}" aria-pressed="${jt.min===m}">${m}분</button>`).join('')}</div>
+    <div class="jt-num" id="jt-num">${jmmss(left)}</div>
+    <div class="jbar${!left?' end':''}"><i id="jt-i" style="width:${(frac*100).toFixed(1)}%"></i></div>
+    <div class="jhint" id="jt-hint" style="text-align:center;margin-top:6px">${!left?'끝! 잘했어 ⚾':(jt.run?'하는 중이야!':'시작을 눌러')}</div>
+    <div class="jt-go"><button type="button" class="main" data-jtgo="1">${jt.run?'⏸ 잠깐 멈춤':(left&&left<jt.min*60000?'▶ 계속':'▶ 시작')}</button><button type="button" data-jtreset="1">처음부터</button></div></div>
+    <div class="jh-card"><h3>이럴 때 써</h3><ul class="jh-wks" style="margin:0"><li>📖 국어 강의 + 교재 <b>25분</b></li><li>ㄲ 쌍자음 낱말 <b>5분</b></li><li>🔤 영어 파닉스 <b>10분</b></li></ul></div>`}
+function jhHomerunHtml(){const td=now();let h=`<div class="jh-card jh-big"><h3>⚾ 이번 주 홈런 판</h3><p class="sub" style="margin:0 0 10px">월~목 공부 3개를 다 하면 그날 홈런!</p>${jhBoard(td).replace('class="jh-week"','class="jh-week" style="box-shadow:none;padding:0"')}</div>`;
+  const wk=[1,2,3,4].filter(w=>jhAll(dkey(dateOf(w)))).length;
+  h+=`<div class="jh-card"><h3>🎁 보상</h3><p style="margin:0;font-size:18px">${wk>=4?'홈런 4개! 이번 주말에 엄마·아빠랑 캐치볼 하자! ⚾':'홈런 4개 모으면 주말에 캐치볼! 앞으로 '+(4-wk)+'개 남았어'}</p></div>`;
+  const rows=[];const m0=monday(td);for(let i=1;i<=4;i++){const m=new Date(m0.getFullYear(),m0.getMonth(),m0.getDate()-7*i,12);if(dkey(new Date(m.getFullYear(),m.getMonth(),m.getDate()+3,12))<JH0)break;
+    const n=[0,1,2,3].filter(j=>jhAll(dkey(new Date(m.getFullYear(),m.getMonth(),m.getDate()+j,12)))).length;
+    rows.push(`<li><span>${m.getMonth()+1}월 ${m.getDate()}일 주</span><b>${'⚾'.repeat(n)||'-'}</b></li>`)}
+  h+=`<div class="jh-card"><h3>지난 주 홈런</h3>${rows.length?'<ul class="jh-wks">'+rows.join('')+'</ul>':'<p class="sub" style="margin:0">12월 28일부터 모아 보자!</p>'}</div>`;
+  return h}
+function jhRecHtml(){const td=now(),tkk=dkey(td);if(!jhCalM)jhCalM=tkk.slice(0,7);
+  const [Y,M]=jhCalM.split('-').map(Number),first=new Date(Y,M-1,1,12),days=new Date(Y,M,0).getDate();
+  let g='<div class="jcal">'+DN.map(x=>`<div class="dw">${x}</div>`).join('');for(let i=0;i<first.getDay();i++)g+='<div></div>';
+  for(let dd=1;dd<=days;dd++){const dt=new Date(Y,M-1,dd,12),k=dkey(dt),wd=dt.getDay(),on=jhAll(k),rd=!!jhDay(k).read,off=!!JH_OFF[k];
+    g+=`<button type="button" class="${wd<1||wd>4?'we':''}${k===tkk?' today':''}" data-jview="${k}" aria-label="${esc(dayStr(dt))}${on?' 홈런':''}${rd?' 책 읽음':''}"><span>${dd}</span><em>${on?'⚾':(off?'쉼':'')}${rd?'📚':''}</em></button>`}
+  g+='</div>';
+  return `<div class="jh-card"><h3>📅 공부 달력</h3><div class="calh"><button class="nav" data-jcm="-1" aria-label="이전 달">‹</button><span class="jua">${Y}년 ${M}월</span><button class="nav" data-jcm="1" aria-label="다음 달">›</button></div>${g}
+    <div class="legend"><span>⚾ 홈런 날</span><span>📚 책 읽은 날</span><span>날짜를 누르면 그날을 볼 수 있어</span></div></div>
+    <div class="jh-card"><h3>📚 8주 교재 계획 (12/28~2/19)</h3><ul class="jh-wks" style="margin:0"><li>1~5주 월·수 <b style="font-size:16px;letter-spacing:0">어휘가 문해력이다 P</b></li><li>6~8주 월·수 <b style="font-size:16px;letter-spacing:0">ERI 독해가 문해력이다 P</b></li><li>8주 내내 화·목 <b style="font-size:16px;letter-spacing:0">쓰기가 문해력이다 P</b></li><li>설 연휴 쉼 <b style="font-size:16px;letter-spacing:0">2월 8일·9일</b></li></ul>
+    <p class="sub" style="margin:10px 0 0">엄마·아빠 폰이랑 같이 보려면 '다른 사람 고르기'에서 엄마·아빠를 골라 가족 코드로 연결해요.</p></div>`}
+function renderJh(){const box=$('jh-app');if(who!=='juho'){box.innerHTML='';return}
+  if(jhTab==='today')jhRenderToday(box);else box.innerHTML=jhTab==='tm'?jhTimerHtml():(jhTab==='hr'?jhHomerunHtml():jhRecHtml());
+  box.insertAdjacentHTML('beforeend','<nav class="jtabs" aria-label="주호 화면 고르기">'+JTABS.map(t=>`<button type="button" data-jtab="${t[0]}" aria-current="${jhTab===t[0]?'page':'false'}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</nav>')}
+$('jh-app').addEventListener('change',e=>{if(e.target.id==='jh-date'&&/^\d{4}-\d\d-\d\d$/.test(e.target.value)){jhV=e.target.value===tk()?'':e.target.value;renderJh()}});
+function tickJt(){if(who!=='juho'||jhTab!=='tm'||!jt.run)return;const left=jtLeft(),n=$('jt-num'),i=$('jt-i');if(!n)return;n.textContent=jmmss(left);if(i)i.style.width=(left/(jt.min*60000)*100).toFixed(1)+'%';
+  if(!left){jt.run=false;jt.left=0;jtSave();jbeep([[523,.15],[659,.15],[784,.3]]);renderJh()}}
+function tickJh(){tickJt();if(who!=='juho'||!jrun)return;const i=$('jbar-i'),t=$('jhint');if(!i)return;const left=jhLeft();
   i.style.width=(left/(jrun.min*60000)*100).toFixed(1)+'%';if(t)t.textContent=left?'남은 시간 '+Math.ceil(left/60000)+'분':'시간 다 됐어! 다 했으면 초록 버튼';
   if(!left&&!jrun.rang){jrun.rang=true;jrunSave();i.parentNode.classList.add('end');jbeep([[660,.18],[880,.3]])}}
 $('jh-app').addEventListener('click',e=>{
+  const nv=e.target.closest('[data-jstep],[data-jtoday],[data-jview]');
+  if(nv){const base=jhV?parseK(jhV):now();let nk;
+    if(nv.dataset.jtoday)nk='';else if(nv.dataset.jview)nk=nv.dataset.jview;else{const n=new Date(base.getFullYear(),base.getMonth(),base.getDate()+(+nv.dataset.jstep),12);nk=dkey(n)}
+    jhV=nk===tk()?'':nk;jhTab='today';renderJh();window.scrollTo(0,0);return}
+  const tb=e.target.closest('[data-jtab]');if(tb){jhTab=tb.dataset.jtab;if(jhTab==='today')jhV='';renderJh();window.scrollTo(0,0);return}
+  const cm=e.target.closest('[data-jcm]');if(cm){const [Y,M]=(jhCalM||tk().slice(0,7)).split('-').map(Number),n=new Date(Y,M-1+(+cm.dataset.jcm),1,12);jhCalM=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');renderJh();return}
+  const ts=e.target.closest('[data-jtset]');if(ts){jt={min:+ts.dataset.jtset,at:0,left:+ts.dataset.jtset*60000,run:false};jtSave();renderJh();return}
+  if(e.target.closest('[data-jtgo]')){const left=jtLeft();if(jt.run){jt.left=left;jt.run=false}else{if(!left)jt.left=jt.min*60000;jt.at=Date.now();jt.run=true;jbeep([[784,.1]])}jtSave();renderJh();return}
+  if(e.target.closest('[data-jtreset]')){jt={min:jt.min,at:0,left:jt.min*60000,run:false};jtSave();renderJh();return}
+  if(e.target.closest('#jh-dbtn')){const i=$('jh-date');try{if(i.showPicker)i.showPicker();else{i.focus();i.click()}}catch(x){i.focus()}return}
   const k=tk(),d=now(),p=juhoPlan(d);
   const g=e.target.closest('[data-jgo]');
   if(g){const id=g.dataset.jgo,i=JSTEP.findIndex(s=>s[0]===id),r=p.rows&&p.rows[i];if(!r)return;
