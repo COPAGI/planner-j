@@ -70,8 +70,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 <style>
 /* 누가 쓰는지 고르기 + 주호 화면 */
-.whob{position:absolute;top:10px;right:12px;border:0;border-radius:999px;min-height:40px;padding:0 14px;background:rgba(255,255,255,.28);color:#fff;font-family:Jua,sans-serif;font-size:16px;z-index:1}
-.top h1{padding-right:90px}
+.whob{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;min-height:54px;padding:0 16px;border:3px solid var(--pink);border-radius:999px;background:var(--paper);color:var(--pinkink);font-family:Jua,sans-serif;font-size:20px;cursor:pointer}
+.whob .sw{background:var(--pink);color:#fff;border-radius:999px;padding:4px 12px;font-size:17px}
 .whos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
 .whos button{border:0;border-radius:26px;min-height:170px;display:grid;place-items:center;align-content:center;gap:6px;font-size:64px;line-height:1;color:#fff}
 .whos button b{font-family:Jua,sans-serif;font-weight:400;font-size:34px}
@@ -121,7 +121,6 @@ body[data-who=juha] #c-juho{display:none}
 </style>
 <header class="top">
   <span class="tape" aria-hidden="true"></span>
-  <button class="whob" id="whob" aria-label="누가 쓰는지 바꾸기">바꾸기</button>
   <div>
     <h1 id="h1">주하의 공부 플래너</h1>
     <div class="date" id="today">-</div>
@@ -132,6 +131,7 @@ body[data-who=juha] #c-juho{display:none}
     <button id="m-vac" aria-pressed="false">겨울방학 시간표</button>
   </div>
 </header>
+<button class="whob" id="whob" type="button"><span id="whot">💃 주하 공부 중</span><span class="sw">다른 사람 고르기</span></button>
 <div class="next" id="next" aria-live="polite"></div>
 <div class="fambar" id="fambar" aria-live="polite"></div>
 <section id="jh-app" aria-label="주호 공부 시간" hidden></section>
@@ -895,6 +895,7 @@ if(!['juha','juho','parent'].includes(who))who='';
 function applyWho(){document.body.dataset.who=who||'juha';
   $('h1').textContent=who==='juho'?'주호의 공부 시간':(who==='parent'?'주하·주호 공부 플래너':'주하의 공부 플래너');
   $('jh-app').hidden=who!=='juho';
+  $('whot').textContent=who==='juho'?'⚾ 주호 공부 중':(who==='parent'?'👪 엄마·아빠 보기':'💃 주하 공부 중');
   document.querySelectorAll('#whos [data-who]').forEach(b=>b.setAttribute('aria-current',b.dataset.who===who?'true':'false'))}
 function openWho(){$('whov').classList.add('show');setTimeout(()=>($('whos').querySelector('[aria-current=true]')||$('whos').querySelector('button')).focus(),30)}
 function setWho(v){who=v;try{localStorage.setItem(WK,v)}catch(e){}$('whov').classList.remove('show');applyWho();renderAll();window.scrollTo(0,0)}
