@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ff5c93'/%3E%3Cpath d='M48 16L56.2 38.7 80.3 39.5 61.3 54.3 68 77.5 48 64 28 77.5 34.7 54.3 15.7 39.5 39.8 38.7Z' fill='%23ffc531' stroke='%23e59a00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Ccircle cx='55' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Cpath d='M43 55q5 4 10 0' fill='none' stroke='%234a1c3a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23ff5c93'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="plan-data.js?v=20261225e"></script>
+<script src="plan-data.js?v=20261226a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -865,7 +865,7 @@ const PD=window.PLAN_DATA&&typeof window.PLAN_DATA==='object'?window.PLAN_DATA:{
 const bookOf=id=>(PD.books||{})[id]||null;
 const lecUrl=(b,n)=>{if(b&&b.nolink)return '';let u=b&&b.link||PD.fallback||'';
   const l=b&&Array.isArray(b.lects)&&n?b.lects[n-1]:null;if(l&&/^LS\d+$/.test(l)&&/courseId=\d+$/.test(u))u+='&lectId='+l;
-  return /^https:\/\/[a-z0-9.-]*ebs\.co\.kr\//.test(u)?u:''};
+  return /^https:\/\/([a-z0-9-]+\.)*ebse?\.co\.kr\//.test(u)?u:''};
 // 주하 할 일 이름 → 교재 (plan-data.js의 juha 규칙)
 const juhaBook=(name,mode)=>{for(const r of PD.juha||[]){if(r&&r.has&&String(name).includes(r.has)&&r[mode])return bookOf(r[mode])}return null};
 const $=id=>document.getElementById(id);
@@ -1028,7 +1028,7 @@ function renderList(){
     const cls=['row',it[3]==='z'?'fix':'',it[3]==='s'?'rest':'',done?'isdone':'',cur?'cur':''].join(' ');
     const acts=ck?`<div class="acts">${lu0(it)?`<a class="go golec" href="${esc(lu0(it))}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기">${PLAY}</a>`:''}<button class="chk" data-ck="${i}" aria-pressed="${done}" aria-label="${esc(it[2])} 완료">${CHECK}</button></div>`:'<span></span>';
     const bk=ck?juhaBook(it[2],st.mode):null,lu=bk?lecUrl(bk):'';
-    const lec=lu?`<a class="lec lecbig" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} EBS 강의 보기"><b aria-hidden="true">▶</b>강의 보기</a>`:(ck&&it[3]!=='z'&&it[3]!=='s'?'<span class="nolec">강의 없음 · 직접 해요</span>':'');
+    const lec=lu?`<a class="lec lecbig" href="${esc(lu)}" target="_blank" rel="noopener" aria-label="${esc(it[2])} ${esc(bk.label||'EBS 강의 보기')}"><b aria-hidden="true">▶</b>${esc(bk.label||'강의 보기')}</a>`:(ck&&it[3]!=='z'&&it[3]!=='s'?`<span class="nolec">${bk&&bk.app?esc(bk.app):'강의 없음 · 직접 해요'}</span>`:'');
     return `<li class="${cls}"><span class="t">${fmt(it[0])}</span><div><span class="ic" aria-hidden="true">${iconFor(it[2])}</span><div class="nm">${esc(it[2])}${tag}</div><div class="meta">${it[1]}분${it[3]==='z'?' · 고정 일정':''}${it[3]==='f'||/펭톡/.test(it[2])?`<button class="how" data-how="${/펭톡/.test(it[2])?'again':(/새 책/.test(it[2])?'new':'again')}" aria-label="${esc(it[2])} 학습 방법 보기">방법</button>`:''}</div>${bk&&bk.how?`<div class="hw">방법: ${esc(bk.how)}</div>`:''}${lec}</div>${acts}</li>`;
   }).join('')}
   const r=st.reviews[tk()];

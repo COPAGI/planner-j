@@ -3,7 +3,7 @@
 // 이 파일은 누구나 볼 수 있는 곳에 올라가니 이름·비밀번호·가족 코드 같은 개인정보는 넣지 마세요.
 // link: EBS 강좌 상세 주소(12/25 EBS 초등 공식 사이트에서 확인). null이면 'EBS 초등' 첫 화면, nolink:true면 강의 버튼 없음.
 window.PLAN_DATA={
- ver:'2026-12-25e',
+ ver:'2026-12-26a',
  fallback:'https://primary.ebs.co.kr/',
  books:{
   // 12월(4-2 복습): 과목별 만점왕 강좌
@@ -24,6 +24,9 @@ window.PLAN_DATA={
   eriP:{name:'ERI 독해가 문해력이다 P단계 (21강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004431',how:'강의 보면서 교재 한 강'},
   ssgP:{name:'쓰기가 문해력이다 P단계 (20강)',link:'https://primary.ebs.co.kr/course/view?courseId=100004143',how:'강의 보면서 교재 한 강'},
   touch:{name:'Touch! 초등 영어 – 파닉스 (52강)',link:'https://primary.ebs.co.kr/course/view?courseId=10029514',how:'노래 따라 부르기'},
+  // 주하 펀리딩(12/25 지영님): 강의는 아니고 EBS English 펀리딩 바로가기. 펭톡은 앱 전용이라 링크 없이 안내만
+  funread:{name:'EBS English 펀리딩',link:'https://www.ebse.co.kr/apps/funReading/funMain.do',label:'펀리딩 바로가기'},
+  pengtalk:{name:'AI 펭톡',link:null,nolink:true,app:'📱 AI 펭톡 앱에서 해요'},
   // 리틀송·펭톡은 EBS 초등 강좌가 아니라서 강의 버튼 없이 시작만
   little:{name:'리틀송·펭톡 파닉스',link:null,nolink:true,how:'노래 따라 부르기'}
  },
@@ -35,7 +38,9 @@ window.PLAN_DATA={
   {has:'만점왕 과학',dec:'mjw42gw',vac:'mjw51th'},
   {has:'독해력 5단계',vac:'dok5'},
   {has:'독해력 6단계',vac:'dok6'},
-  {has:'한국사',vac:'hks'}
+  {has:'한국사',vac:'hks'},
+  {has:'펀리딩',dec:'funread',vac:'funread'},
+  {has:'펭톡',dec:'pengtalk',vac:'pengtalk'}
  ],
  // 주호 8주 (12/28~2/19, 월~목 저녁 7:00~7:40). 쉬는 날은 index.html의 JH_OFF
  juho:{start:'2026-12-28',end:'2027-02-19',
