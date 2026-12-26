@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23ff5c93'/%3E%3Cpath d='M48 16L56.2 38.7 80.3 39.5 61.3 54.3 68 77.5 48 64 28 77.5 34.7 54.3 15.7 39.5 39.8 38.7Z' fill='%23ffc531' stroke='%23e59a00' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='41' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Ccircle cx='55' cy='48' r='2.8' fill='%234a1c3a'/%3E%3Cpath d='M43 55q5 4 10 0' fill='none' stroke='%234a1c3a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" id="touchicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23ff5c93'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="plan-data.js?v=20261226b"></script>
+<script src="plan-data.js?v=20261226c"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -1243,9 +1243,15 @@ function juhoPlan(d){const k=dkey(d),wd=d.getDay();
   else if(mw){if(w<=5){ln=(w-1)*2+(wd===1?1:2);kor='『어휘가 문해력이다 P단계』 '+ln+'강 + EBS 강의';kb='eohwiP'}else{kor='『ERI 독해가 문해력이다 P단계』 + EBS 강의';kb='eriP'}}
   else{kor='『쓰기가 문해력이다 P단계』 + EBS 강의';kb='ssgP'}
   const note=k<JH0?'12월 28일(월)부터 시작해요. 아래는 첫 주 모습이에요.':(k>JH_END?'8주 계획은 2월 19일에 끝났어요. 다음 교재는 엄마·아빠랑 정해요.':w+'주차');
-  // 12/26 지영님 "50분으로 늘려": 19:00 국어 30분(강의 약 29분+교재) → 19:30 쌍자음 5분 → 19:35 파닉스 15분(Touch! 하루 1강, 8주 1~32강)
-  const en=k<=JH_END?Math.min(32,Math.max(1,(w-1)*4+wd)):0;
-  return{note,pre:k<JH0,rows:[['7:00','국어 30분',kor,kb,ln],['7:30','쌍자음 낱말 5분','막혔던 낱말 3개 다시 읽기',null],['7:35','영어 파닉스 15분',en?'Touch! 파닉스 '+en+'강':'Touch! 파닉스','touch',en]]}}
+  // 12/26 지영님 "50분으로 늘려": 19:00 국어 30분(강의 약 29분+교재) → 19:30 쌍자음 5분 → 19:35 세 번째 칸 15분
+  // 12/26 지영님 "화·목 영어 자리에": 월·수 파닉스(Touch! 하루 1강), 화·목 한자(참 쉬운 급수 한자 8급 하루 1강). 강 번호는 쉬는 날을 빼고 센다
+  let third;if(mw){const en=k<=JH_END?Math.min(52,Math.max(1,jhN(d,[1,3]))):0;third=['7:35','영어 파닉스 15분',en?'Touch! 파닉스 '+en+'강':'Touch! 파닉스','touch',en]}
+  else{const hj=Math.max(1,jhN(d,[2,4]));third=hj<=28?['7:35','한자 15분','『참 쉬운 급수 한자 8급』 '+hj+'강 + EBS 강의','hanja8',hj,{ic:'漢',big:'한자'}]:['7:35','한자 15분','8급 다 끝났어요. 다음은 엄마·아빠랑 정해요',null,0,{ic:'漢',big:'한자'}]}
+  return{note,pre:k<JH0,rows:[['7:00','국어 30분',kor,kb,ln],['7:30','쌍자음 낱말 5분','막혔던 낱말 3개 다시 읽기',null],third]}}
+// d까지(그날 포함) 12/28부터 days 요일에 공부한 날 수(설 연휴 등 쉬는 날 빼고)
+function jhN(d,days){const e=dkey(d);let n=0;for(let x=parseK(JH0);dkey(x)<=e;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1,12)){if(days.includes(x.getDay())&&!JH_OFF[dkey(x)])n++}return n}
+// 칸 이름·그림: 그날 줄(r[5])에 따로 있으면 그것(화·목 한자), 없으면 JSTEP
+const jlab=(s,r)=>(r&&r[5])||{ic:s[1],big:s[2]};
 const jhDay=k=>(st.jh||{})[k]||{};
 const jhAll=k=>JSTEP.every(s=>jhDay(k)[s[0]]);
 const jhWeek=()=>[1,2,3,4].filter(w=>jhAll(dkey(dateOf(w)))).length;
@@ -1304,7 +1310,7 @@ function jhRead(k,d,ro){const wd=d.getDay(),done=!!jhDay(k).read,wkend=wd===0||w
   return `<div class="jh-read${done?' done':''}"><div class="ic" aria-hidden="true">📚</div><div class="tx"><div class="big">밤 8:30 가족 책 읽기</div><div class="small">${wkend?'주말엔 읽고 싶으면 읽어요':'엄마·아빠랑 같이 책 읽는 시간'}</div></div>
     <div class="wide">${done?'<span class="jok">✓ 책 다 읽었어!</span><button class="jundo" data-jread="0">되돌리기</button>':'<button class="jdone" data-jread="1">📚 책 다 읽었어!</button>'}</div></div>`}
 // 미리 보기에서도 강의는 열 수 있게(체크는 그날만)
-const JBK={eohwiP:'어휘 책',eriP:'독해 책',ssgP:'쓰기 책',touch:'파닉스'};
+const JBK={eohwiP:'어휘 책',eriP:'독해 책',ssgP:'쓰기 책',touch:'파닉스',hanja8:'한자 책'};
 const jshort=(r,min)=>min+'분 · '+(r[3]?(JBK[r[3]]||'')+(r[4]?' '+r[4]+'강':''):esc(r[2]));
 const jsay=(big,r)=>`<button type="button" class="jsay" data-jsay="${esc(big+'. '+(r[3]?(JBK[r[3]]||'')+(r[4]?' '+r[4]+'강':''):r[2]))}" aria-label="${esc(big)} 읽어 주기">🔊</button>`;
 const jlec=r=>{const u=r&&r[3]?lecUrl(bookOf(r[3]),r[4]):'';return u?`<a class="jlec" href="${esc(u)}" target="ebs" rel="noopener" aria-label="강의 보기"><b aria-hidden="true">▶</b><span>강의 보기</span></a>`:'<span class="jlec none"><span>강의 없음</span><span>직접 해요</span></span>'};
@@ -1315,15 +1321,15 @@ function jhRenderToday(box){
   let h=jhNav(k,tkk)+jhBoard(d);
   if(mode&&p.rows&&!p.pre){
     h+=`<div class="jh-mode">${mode==='future'?'이날 할 공부 미리 보기야 (체크는 그날 해!)':'이날 한 공부 기록이야'}</div>`;
-    h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const r=p.rows[i],done=!!dn[s[0]];
-      return `<li class="jh-step ${done?'done':'later'}"><div class="ic" aria-hidden="true">${s[1]}</div><div class="tx"><div class="big">${s[2]} ${jsay(s[2],r)}</div><div class="small">${jshort(r,s[3])}</div></div>${mode==='past'?`<div class="rec">${done?'✓ 홈런!':'기록 없음'}</div>`:jlec(r)}</li>`}).join('')+'</ol>';
+    h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const r=p.rows[i],done=!!dn[s[0]],L=jlab(s,r);
+      return `<li class="jh-step ${done?'done':'later'}"><div class="ic" aria-hidden="true">${L.ic}</div><div class="tx"><div class="big">${L.big} ${jsay(L.big,r)}</div><div class="small">${jshort(r,s[3])}</div></div>${mode==='past'?`<div class="rec">${done?'✓ 홈런!':'기록 없음'}</div>`:jlec(r)}</li>`}).join('')+'</ol>';
     h+=jhRead(k,d,mode);box.innerHTML=h;return}
   if(mode){const off=JH_OFF[k];h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일부터 시작해!':(off?'설 연휴라 쉬는 날이야!':'이날은 쉬는 날이야!')}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':(off?'가족이랑 즐거운 설 보내 ⚾':'금·토·일은 공부 쉬는 날 ⚾')}</p></div>`+jhRead(k,d,mode);box.innerHTML=h;return}
   if(!p.rows||p.pre){h+=`<div class="jh-rest"><div class="jua">${p.pre?'12월 28일 월요일부터 시작해!':'오늘은 쉬는 날이야!'}</div><p class="sub" style="margin:6px 0 0">${p.pre?'월요일 저녁 7시에 만나 ⚾':esc(p.msg||'')+' 신나게 놀자 ⚾'}</p></div>`;
-    const nx=jhNext(d);if(nx)h+=`<h3 class="jh-sec">다음 공부 날 · ${esc(dayStr(nx.d))} 저녁 7시</h3><ol class="jh-steps jh-prev" aria-label="다음 공부 날 미리 보기">`+JSTEP.map((s,i)=>{const r=nx.p.rows[i];return `<li class="jh-step later"><div class="ic" aria-hidden="true">${s[1]}</div><div class="tx"><div class="big">${s[2]}</div><div class="small">${jshort(r,s[3])}</div></div>${jlec(r)}</li>`}).join('')+'</ol>';
+    const nx=jhNext(d);if(nx)h+=`<h3 class="jh-sec">다음 공부 날 · ${esc(dayStr(nx.d))} 저녁 7시</h3><ol class="jh-steps jh-prev" aria-label="다음 공부 날 미리 보기">`+JSTEP.map((s,i)=>{const r=nx.p.rows[i],L=jlab(s,r);return `<li class="jh-step later"><div class="ic" aria-hidden="true">${L.ic}</div><div class="tx"><div class="big">${L.big}</div><div class="small">${jshort(r,s[3])}</div></div>${jlec(r)}</li>`}).join('')+'</ol>';
     h+=jhRead(k,d);box.innerHTML=h;return}
   const rid=jrun&&jrun.k===tkk&&!dn[jrun.step]?JSTEP.findIndex(s=>s[0]===jrun.step):-1,cur=rid>=0?rid:JSTEP.findIndex(s=>!dn[s[0]]);
-  h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const [id,ic,big,min]=s,r=p.rows[i],done=!!dn[id],isCur=i===cur;
+  h+='<ol class="jh-steps">'+JSTEP.map((s,i)=>{const [id,,,min]=s,r=p.rows[i],{ic,big}=jlab(s,r),done=!!dn[id],isCur=i===cur;
     const bk=r[3]?bookOf(r[3]):null,url=r[3]?lecUrl(bk,r[4]):'';
     let body='';
     if(done)body=`<div class="wide" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span class="jok">✓ 홈런!</span><button class="jundo" data-jundo="${id}">되돌리기</button></div>`;
@@ -1353,7 +1359,7 @@ function jhTimerHtml(){const left=jtLeft(),frac=left/(jt.min*60000);
     <div class="jbar${!left?' end':''}"><i id="jt-i" style="width:${(frac*100).toFixed(1)}%"></i></div>
     <div class="jhint" id="jt-hint" style="text-align:center;margin-top:6px">${!left?'끝! 잘했어 ⚾':(jt.run?'하는 중이야!':'시작을 눌러')}</div>
     <div class="jt-go"><button type="button" class="main" data-jtgo="1">${jt.run?'⏸ 잠깐 멈춤':(left&&left<jt.min*60000?'▶ 계속':'▶ 시작')}</button><button type="button" data-jtreset="1">처음부터</button></div></div>
-    <div class="jh-card"><h3>이럴 때 써</h3><ul class="jh-wks" style="margin:0"><li>📖 국어 강의 + 교재 <b>30분</b></li><li>ㄲ 쌍자음 낱말 <b>5분</b></li><li>🔤 영어 파닉스 <b>15분</b></li></ul></div>`}
+    <div class="jh-card"><h3>이럴 때 써</h3><ul class="jh-wks" style="margin:0"><li>📖 국어 강의 + 교재 <b>30분</b></li><li>ㄲ 쌍자음 낱말 <b>5분</b></li><li>🔤 영어 파닉스(월·수) · 漢 한자(화·목) <b>15분</b></li></ul></div>`}
 function jhHomerunHtml(){const td=now();let h=`<div class="jh-card jh-big"><h3>⚾ 이번 주 홈런 판</h3><p class="sub" style="margin:0 0 10px">월~목 공부 3개를 다 하면 그날 홈런!</p>${jhBoard(td).replace('class="jh-week"','class="jh-week" style="box-shadow:none;padding:0"')}</div>`;
   const wk=[1,2,3,4].filter(w=>jhAll(dkey(dateOf(w)))).length;
   h+=`<div class="jh-card"><h3>🎁 보상</h3><p style="margin:0;font-size:18px">${wk>=4?'홈런 4개! 보상 받을 시간이야 ⚾':'홈런 4개 모으면 보상! 앞으로 '+(4-wk)+'개 남았어'}</p><div id="rwk-juho">${rwKidHtml('juho')}</div></div>`;
@@ -1548,7 +1554,7 @@ function mythEl(c,h){const d=document.createElement('div');d.className=c;if(h)d.
 function mythHeroHtml(){const td=now(),p=juhoPlan(td),dn=jhDay(dkey(td));let say,sub;
   if(!p.rows||p.pre){say='안녕!';sub=p.pre?'12월 28일부터 같이 공부하자!':'오늘은 쉬는 날! 신나게 놀자'}
   else{const n=JSTEP.filter(s=>dn[s[0]]).length,nx=JSTEP.findIndex(s=>!dn[s[0]]),col=['빨간','노란','파란'][nx],r=p.rows[nx];
-    say=n>=JSTEP.length?'오늘 별 받았어!':'다음은 '+(nx>=0?JSTEP[nx][2]:'')+'!';
+    say=n>=JSTEP.length?'오늘 별 받았어!':'다음은 '+(nx>=0?jlab(JSTEP[nx],r).big:'')+'!';
     sub=n>=JSTEP.length?'최고야! 책은 밤 8:30에 같이 읽자':(r&&r[3]&&lecUrl(bookOf(r[3]),r[4])?col+' 카드의 「▶ 강의 보기」를 눌러 봐':col+' 카드를 하고 「✓ 다 했어!」를 눌러 봐')}
   return `<div class="myth-bub"><b id="hb-say">${say}</b><span>${sub}</span></div><div class="myth-pal" id="buddy" aria-hidden="true">${SV_HERO}</div><button type="button" class="hb-anim" id="anim-t">${animOn?'움직임 끄기':'움직임 켜기'}</button>`}
 function renderChest(){const c=$('rw-chest');if(!c)return;const n=rwStars('juho'),g=rwGotOf('juho'),p=rwPickOf('juho'),open=chestOpen||!!g;
@@ -1590,7 +1596,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('backov').hidden
 // ===== 엄마·아빠 한 장 요약 (12/26) =====
 function renderPsum(){const el=$('psum-g');if(!el)return;if(who!=='parent'){el.innerHTML='';return}
   const d=now(),k=dkey(d),its=itemsOn(d),[n,t]=countsOn(d),left=ordered(d,its).filter(i=>checkable(its[i])&&!isChecked(d,its[i])).map(i=>its[i][2]);
-  const jp=juhoPlan(d),jd=jhDay(k),jn=JSTEP.filter(s=>jd[s[0]]).length,jl=jp.rows&&!jp.pre?JSTEP.filter(s=>!jd[s[0]]).map(s=>s[2]):[];
+  const jp=juhoPlan(d),jd=jhDay(k),jn=JSTEP.filter(s=>jd[s[0]]).length,jl=jp.rows&&!jp.pre?JSTEP.map((s,i)=>[s,jp.rows[i]]).filter(([s])=>!jd[s[0]]).map(([s,r])=>jlab(s,r).big):[];
   const rw=c=>{const g=rwGotOf(c),pk=rwPickOf(c);return g?'받음: '+esc(g.t):(pk?(rwStars(c)>=4?'승인 대기: ':'고름: ')+esc(pk.t):'아직 안 고름')};
   el.innerHTML=`<div class="psum-k"><h3>💃 주하 <small>${st.mode==='vac'?'겨울방학':'12월'} 시간표</small></h3><dl>
     <dt>오늘</dt><dd>${t?n+' / '+t+' 완료':'공부 없는 날'}</dd>
