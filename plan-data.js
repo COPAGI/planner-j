@@ -3,7 +3,7 @@
 // 이 파일은 누구나 볼 수 있는 곳에 올라가니 이름·비밀번호·가족 코드 같은 개인정보는 넣지 마세요.
 // link: EBS 강좌 상세 주소(12/25 EBS 초등 공식 사이트에서 확인). null이면 'EBS 초등' 첫 화면, nolink:true면 강의 버튼 없음.
 window.PLAN_DATA={
- ver:'2026-12-26c',
+ ver:'2026-12-26d',
  fallback:'https://primary.ebs.co.kr/',
  books:{
   // 12월(4-2 복습): 과목별 만점왕 강좌
@@ -46,7 +46,7 @@ window.PLAN_DATA={
   {has:'펀리딩',dec:'funread',vac:'funread'},
   {has:'펭톡',dec:'pengtalk',vac:'pengtalk'}
  ],
- // 주호 8주 (12/28~2/19, 월~목 저녁 7:00~7:50). 세 번째 칸: 월·수 파닉스, 화·목 한자(index.html juhoPlan). 쉬는 날은 index.html의 JH_OFF
+ // 주호 8주 (12/28~2/19, 월~목 저녁 7:00~7:50). 19:00 국어 35분(쌍자음 포함) → 19:35 월·수 파닉스, 화·목 한자(index.html juhoPlan). 쉬는 날은 index.html의 JH_OFF
  juho:{start:'2026-12-28',end:'2027-02-19',
   kor:{mw:[['1-5','eohwiP'],['6-8','eriP']],tt:'ssgP'},
   eng:{mw:'touch',tt:'hanja8'}
