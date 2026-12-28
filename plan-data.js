@@ -3,7 +3,7 @@
 // 이 파일은 누구나 볼 수 있는 곳에 올라가니 이름·비밀번호·가족 코드 같은 개인정보는 넣지 마세요.
 // link: EBS 강좌 상세 주소(12/25 EBS 초등 공식 사이트에서 확인). null이면 'EBS 초등' 첫 화면, nolink:true면 강의 버튼 없음.
 window.PLAN_DATA={
- ver:'2026-12-28a',
+ ver:'2026-12-28b',
  fallback:'https://primary.ebs.co.kr/',
  books:{
   // 12월(4-2 복습): 과목별 만점왕 강좌
@@ -12,11 +12,10 @@ window.PLAN_DATA={
   mjw42sa:{name:'만점왕 사회 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006223',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
   mjw42gw:{name:'만점왕 과학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006225',how:'별표 5분 → 단원평가 30분 → 틀린 문제 ? 표시 5분 → ?가 3개 넘는 단원만 강의 20분'},
   // 12/28 지영님: 주하가 아직 4-2 강의를 듣는 중 → 방학 시간표의 만점왕 강의 버튼도 4-2로 (주소는 12/28 EBS 초등 사이트에서 다시 확인).
-  // 4-2를 다 들으면: 아래 juha 규칙의 vac를 v42su→mjw51su, v42ko·v42sa·v42gw→mjw51th로 되돌리면 끝
+  // 4-2를 다 들으면: 아래 juha 규칙의 vac를 v42su→mjw51su, v42th→mjw51th로 되돌리면 끝
   v42su:{name:'만점왕 수학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006221',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
-  v42ko:{name:'만점왕 국어 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006257',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
-  v42sa:{name:'만점왕 사회 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006223',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
-  v42gw:{name:'만점왕 과학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006225',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
+  // 국어·사회·과학은 통합본으로 듣는대요(12/28 지영님 "주하는 통합본을 강의 들어야 한데"). 만점왕 통합본 국어·사회·과학 4-2 (유지인, 70강)
+  v42th:{name:'만점왕 통합본 국어·사회·과학 4-2',link:'https://primary.ebs.co.kr/course/view?courseId=100006261',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
   // 방학(5-1 예습): 수학은 만점왕 수학 5-1, 국어·사회·과학은 만점왕 통합본 5-1 (70강)
   mjw51su:{name:'만점왕 수학 5-1',link:'https://primary.ebs.co.kr/course/view?courseId=100007146',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
   mjw51th:{name:'만점왕 통합본 국어·사회·과학 5-1',link:'https://primary.ebs.co.kr/course/view?courseId=100007207',how:'별표 문제 5분 → 강의 30분 → 개념책 20분 → 정리 5분'},
@@ -43,9 +42,9 @@ window.PLAN_DATA={
  // 주하 할 일 이름에 아래 글자가 들어 있으면 그 교재의 강의 버튼과 방법이 붙습니다. dec=12월 시간표, vac=겨울방학 시간표
  juha:[
   {has:'만점왕 수학',dec:'mjw42su',vac:'v42su'}, // 5-1로 되돌릴 때 vac:'mjw51su'
-  {has:'만점왕 국어',dec:'mjw42ko',vac:'v42ko'}, // 5-1로 되돌릴 때 vac:'mjw51th'
-  {has:'만점왕 사회',dec:'mjw42sa',vac:'v42sa'}, // 5-1로 되돌릴 때 vac:'mjw51th'
-  {has:'만점왕 과학',dec:'mjw42gw',vac:'v42gw'}, // 5-1로 되돌릴 때 vac:'mjw51th'
+  {has:'만점왕 국어',dec:'mjw42ko',vac:'v42th'}, // 5-1로 되돌릴 때 vac:'mjw51th'
+  {has:'만점왕 사회',dec:'mjw42sa',vac:'v42th'}, // 5-1로 되돌릴 때 vac:'mjw51th'
+  {has:'만점왕 과학',dec:'mjw42gw',vac:'v42th'}, // 5-1로 되돌릴 때 vac:'mjw51th'
   {has:'독해력 5단계',vac:'dok5'},
   {has:'독해력 6단계',vac:'dok6'},
   {has:'한국사',vac:'hks'},
