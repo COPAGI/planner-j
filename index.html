@@ -963,7 +963,8 @@ const dateOf=wd=>{const m=monday(now());m.setDate(m.getDate()+wd-1);return m};
 const tk=()=>dkey(now());
 const items=wd=>{const c=(st.custom[st.mode]||{})[wd];return c||S[st.mode][wd]||[]};
 // 그날만 다른 일정 (학교 안내문 기준). drop: 그날 빼는 일정 이름, add: 그날 더하는 일정 (체크 안 하는 고정 일정만)
-const DAYX={'2027-01-05':{drop:['에어로빅힙합부 훈련 (신월초 5층 놀이교실)','점심·쉬기'],add:[['11:00',90,'에어로빅힙합부 단체 점심 (특식, 훈련 없음)','z']]}};
+// 특정 날만 바뀌는 일정. 12/30 지영님: 1/5 단체 점심 취소 → 평소 화요일대로 (예: '2027-01-05':{drop:[...],add:[[...]]})
+const DAYX={};
 let itemsOn=d=>{const b=items(d.getDay()),x=DAYX[dkey(d)];if(!x)return b;
   return b.filter(it=>!(x.drop||[]).includes(it[2])).concat(x.add||[]).sort((a,c)=>mins(a[0])-mins(c[0]))};
 // 주하 방학 국어 책: 방학 1~5주(12/28~1/29)는 독해력 5단계, 6~8주(2/1부터)는 독해력 6단계 (12/25 지영님 결정. 쓰기가 문해력이다는 주호 책)
